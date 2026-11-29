@@ -1,0 +1,60 @@
+ body {
+            font-family: 'Inter', sans-serif;
+        }
+        /* Custom Scrollbar for Chat */
+        .chat-scrollbar::-webkit-scrollbar {
+            width: 6px;
+        }
+        .chat-scrollbar::-webkit-scrollbar-track {
+            background: rgba(243, 244, 246, 0.5);
+        }
+        .chat-scrollbar::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 10px;
+        }
+        .chat-scrollbar::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+        /* Animation classes */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-fade-in {
+            animation: fadeIn 0.25s ease-out forwards;
+        }
+
+/* =========================================
+   BANNER / ENCABEZADO DEL CHATBOT (RESUMIDO)
+   ========================================= */
+.chat-header,
+.bg-uagro-blue {
+  background: linear-gradient(135deg, #0c3c78 0%, #082952 100%) !important;
+  color: #ffffff !important;
+  padding: 14px 20px;
+  border-radius: 16px 16px 0 0;
+  border-bottom: 3px solid #d4af37;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.chat-header h1, .chat-header h2, .chat-header h3, .chat-header .user-name {
+  color: #ffffff !important;
+  font-size: 1.05rem;
+  font-weight: 700;
+  margin: 0 0 2px 0;
+}
+
+.chat-header p, .chat-header span, .chat-header .user-matricula {
+  color: #dbeafe !important;
+  font-size: 0.85rem;
+  margin: 0;
+}
+
+
+
+
+
+
+
