@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Biblioteca MIIDT - Inicio</title>
+    
+    <!-- Bootstrap CSS CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons CDN -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+
+    <!-- ESTILOS CSS INTEGRADOS -->
+    <style>
+        :root {
+            --uagro-blue: #0c3c78;
+            --uagro-blue-dark: #082952;
+            --uagro-gold: #d4af37;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f8fafc;
+            color: #334155;
+            margin: 0;
+            padding: 0;
+        }
+
+        /* --- NAVBAR --- */
+        .navbar {
+            background-color: var(--uagro-blue) !important;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+        }
+
+        .nav-link {
+            font-weight: 500;
+            transition: color 0.2s ease;
+        }
+        .nav-link:hover {
+            color: var(--uagro-gold) !important;
+        }
+
+        /* --- 1. BANNER PRINCIPAL SUPERIOR (SIN RECORTAR TEXTO) --- */
+        .banner-principal-estatico {
+            width: 100%;
+            background-color: var(--uagro-blue);
+            overflow: hidden;
+        }
+
+        .banner-principal-estatico img {
+            width: 100%;
+            height: auto; /* Mantiene la proporción original para que no se corte "REPOSITORIO MIIDT" */
+            display: block;
+        }
+
+        /* --- SECCIÓN DE TEXTO PRINCIPAL --- */
+        .texto-index {
+            max-width: 900px;
+            margin: 40px auto 30px auto;
+            padding: 0 20px;
+            text-align: justify;
+            line-height: 1.7;
+            font-size: 1.05rem;
+            color: #475569;
+        }
+
+        /* --- TARJETAS CON EFECTO FLIP --- */
+        .cartas-chidas {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 25px;
+            max-width: 1200px;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+        .flip-card {
+            background-color: transparent;
+            width: 320px;
+            height: 380px;
+            perspective: 1000px;
+            cursor: pointer;
+        }
+        .flip-card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            text-align: center;
+            transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+            transform-style: preserve-3d;
+            border-radius: 16px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+        }
+        .flip-card:hover .flip-card-inner,
+        .flip-card.flipped .flip-card-inner {
+            transform: rotateY(180deg);
+        }
+        .flip-card-front, .flip-card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            -webkit-backface-visibility: hidden;
+            backface-visibility: hidden;
+            border-radius: 16px;
+            overflow: hidden;
+            border: 1px solid #e2e8f0;
+        }
+        .flip-card-front {
+            background-color: #ffffff;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .flip-card-front img {
+            width: 100%;
+            height: 240px;
+            object-fit: cover;
+        }
+        .flip-card-front h3 {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--uagro-blue);
+            margin: auto 15px;
+            padding: 10px 0;
+        }
+        .flip-card-back {
+            background-color: var(--uagro-blue);
+            color: #ffffff;
+            transform: rotateY(180deg);
+            padding: 30px 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+        .flip-card-back h3 {
+            font-size: 1.4rem;
+            margin-bottom: 15px;
+            color: var(--uagro-gold);
+            font-weight: 700;
+        }
+        .flip-card-back p {
+            font-size: 0.88rem;
+            line-height: 1.5;
+            text-align: justify;
+            margin: 0;
+        }
+
+        /* --- 2. CARRUSEL EN TIRA INFERIOR (INDEPENDIENTE) --- */
+        .tira-carrusel-contenedor {
+            width: 100%;
+            max-width: 1100px;
+            margin: 40px auto;
+            overflow: hidden;
+            position: relative;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .tira-carrusel-track {
+            display: flex;
+            flex-wrap: nowrap;
+            width: 100%;
+            transition: transform 0.8s ease-in-out;
+        }
+
+        .tira-carrusel-slide {
+            flex: 0 0 100%;
+            width: 100%;
+        }
+
+        .tira-carrusel-slide img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        /* --- RECURSOS Y ENLACE --- */
+        .texto-recursos {
+            text-align: center;
+            margin: 40px 0;
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+        .texto-recursos a {
+            color: var(--uagro-blue);
+            text-decoration: underline;
+            font-weight: 700;
+        }
+
+        /* --- FOOTER --- */
+        .miidt-footer {
+            background-color: var(--uagro-blue);
+            color: #ffffff;
+            padding: 40px 20px 20px 20px;
+            margin-top: 60px;
+        }
+        .miidt-footer-content {
+            max-width: 1100px;
+            margin: 0 auto;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 30px;
+        }
+        .footer-contact h6, .footer-follow h6 {
+            color: var(--uagro-gold);
+            font-weight: 700;
+            font-size: 1.1rem;
+            margin-bottom: 15px;
+        }
+        .footer-contact p {
+            margin-bottom: 8px;
+            font-size: 0.9rem;
+            line-height: 1.4;
+        }
+        .footer-follow a {
+            color: #ffffff;
+            font-size: 1.8rem;
+            transition: color 0.2s ease;
+        }
+        .footer-follow a:hover {
+            color: var(--uagro-gold);
+        }
+        .footer-other-pages a {
+            color: #ffffff;
+            font-size: 1.1rem;
+            text-decoration: underline;
+        }
+
+        /* RESPONSIVO PARA MÓVILES */
+        @media (max-width: 768px) {
+            .flip-card { width: 100%; max-width: 340px; height: 360px; }
+            .miidt-footer-content { flex-direction: column; }
+            .tira-carrusel-contenedor { border-radius: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAVBAR / ENCABEZADO DE NAVEGACIÓN -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+        <div class="container-fluid px-4">
+            <!-- LOGO SOLO IMAGEN PNG -->
+            <a href="#" class="navbar-brand d-flex align-items-center gap-2 text-decoration-none">
+                <img src="../miidt/uagro.png" 
+                     alt="Logo MIIDT" 
+                     style="height: 40px; width: auto; object-fit: contain;" 
+                     onerror="this.onerror=null; this.src='https://via.placeholder.com/120x40/0c3c78/FFFFFF?text=MIIDT';">
+            </a>
+
+            <!-- Botón responsive -->
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+                    aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            
+            <!-- Menú -->
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item dropdown">
+                        <a href="#" class="nav-link dropdown-toggle" id="navbarDropdownLies" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            LIES
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="navbarDropdownLies">
+                            <li><a href="Construcción.html" class="dropdown-item">CSR</a></li>
+                            <li><a href="Geomatica.html" class="dropdown-item">Geomática</a></li>
+                            <li><a href="TICS.html" class="dropdown-item">TICs</a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 1. BANNER PRINCIPAL SUPERIOR (COMPLETO SIN ZOOM) -->
+    <div class="banner-principal-estatico">
+        <img src="../miidt/banner.png" alt="Repositorio MIIDT">
+    </div>
+
+    <!-- SECCIÓN DE TEXTO INFORMATIVO -->
+    <div class="texto-index">
+        <p>La Maestría en Ingeniería para la Innovación y Desarrollo Tecnológico es un
+        programa educativo que a través de su planta académica ofrece la oportunidad de que sus estudiantes
+        puedan realizar estudios aplicando conocimientos que fortalezcan las necesidades en la primera instancia
+        del entorno social que guarda el Estado y de ahí que puedan tener incidencia nacional e internacional;
+        por lo anterior este repositorio, es uno más de los espacios disponibles a todo aquel que busca
+        continuar o, en su mejor caso, conocer los trabajos que como Maestría estamos trabajando desde una
+        perspectiva profesionalizante con impacto en investigación.</p>
+    </div>
+
+    <!-- TARJETAS CON EFECTO FLIP -->
+    <div class="cartas-chidas">
+        <!-- Carta 1 -->
+        <div class="flip-card" data-card="CSR">
+            <div class="flip-card-inner">
+                <div class="flip-card-front">
+                    <img src="../miidt/Sismo-Resistente.png" alt="Construcción Sismo-Resistente" onerror="this.onerror=null; this.src='assets/img/imagenes_tarjetas/sismo.webp';">
+                    <h3>Construcción Sismo-Resistente</h3>
+                </div>
+                <div class="flip-card-back">
+                    <h3>CSR</h3>
+                    <p>Estudio de la sismo-resistencia y mitigación del riesgo sísmico en edificaciones para implementar soluciones funcionales y operativas. Incluye el desarrollo de análisis, diseño, ejecución y control de construcciones sismo-resistentes y económicas.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Carta 2 -->
+        <div class="flip-card" data-card="Geomatica">
+            <div class="flip-card-inner">
+                <div class="flip-card-front">
+                    <img src="../miidt/Geomatica.png" alt="Geomática" onerror="this.onerror=null; this.src='assets/img/imagenes_tarjetas/GEO.webp';">
+                    <h3>Geomática</h3>
+                </div>
+                <div class="flip-card-back">
+                    <h3>Geomática</h3>
+                    <p>Estudio de las principales tecnologías aplicadas al modelado espacial y al manejo de información geográfica, para implementar soluciones funcionales y operativas. Incluye el análisis, diseño, ejecución y transferencia de las geotecnologías.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Carta 3 -->
+        <div class="flip-card" data-card="TICs">
+            <div class="flip-card-inner">
+                <div class="flip-card-front">
+                    <img src="../miidt/Tecnologías_Información.png" alt="Tecnologías de la Información y Comunicación" onerror="this.onerror=null; this.src='assets/img/imagenes_tarjetas/TICS.webp';">
+                    <h3>Tecnologías de la Información y Comunicación</h3>
+                </div>
+                <div class="flip-card-back">
+                    <h3>TICs</h3>
+                    <p>Estudio y aplicación de la programación de aplicaciones informáticas, base de datos, y tecnologías computacionales de vanguardia, para el diseño de soluciones funcionales y operativas, y la operación, administración y transferencia de las TIC.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 2. CARRUSEL EN TIRA INFERIOR -->
+    <div class="tira-carrusel-contenedor" id="miidtCarousel">
+        <div class="tira-carrusel-track" id="carouselTrack">
+            <!-- Imagen 1 -->
+            <div class="tira-carrusel-slide">
+                <img src="../miidt/banner1.0.png" alt="Banner 1">
+            </div>
+
+            <!-- Imagen 2 -->
+            <div class="tira-carrusel-slide">
+                <img src="../miidt/banner2.0.png" alt="Banner 2">
+            </div>
+
+            <!-- Imagen 3 -->
+            <div class="tira-carrusel-slide">
+                <img src="../miidt/banner3.0.png" alt="Banner 3">
+            </div>
+
+            <!-- Imagen 4 -->
+            <div class="tira-carrusel-slide">
+                <img src="../miidt/banner4.0.png" alt="Banner 4">
+            </div>
+        </div>
+    </div>
+
+    <!-- RECURSOS Y ENLACE -->
+    <div class="texto-recursos">
+        <p>
+            Visita nuestra página oficial.<br>
+            Da click <a href="https://miidt.uagro.mx/" target="_blank">aquí</a>.
+        </p>
+    </div>
+
+    <!-- FOOTER / PIE DE PÁGINA -->
+    <footer class="miidt-footer">
+        <div class="miidt-footer-content">
+            <!-- COLUMNA IZQUIERDA -->
+            <div class="footer-contact">
+                <h6>Contacto</h6>
+                <p>Coordinación de la Maestría en Ingeniería para la Innovación y Desarrollo Tecnológico</p>
+                <p>Av. Lázaro Cárdenas S/N, Ciudad Universitaria, Chilpancingo, Gro., CP: 39090.</p>
+                <p><i class="bi bi-telephone"></i> (747) 4719310 ext. 4153</p>
+                <p>
+                    <i class="bi bi-envelope"></i>
+                    <a href="mailto:miidt@uagro.mx" class="text-white text-decoration-none">miidt@uagro.mx</a>
+                </p>
+            </div>
+            <!-- COLUMNA DERECHA -->
+            <div class="footer-links">
+                <div class="footer-follow">
+                    <h6>Síguenos</h6>
+                    <a href="https://www.facebook.com/people/Maestr%C3%ADa-en-Ingenier%C3%ADa-para-la-Innovaci%C3%B3n-y-Desarrollo-Tecnol%C3%B3gico-MIIDT/100083229883955/" target="_blank"><i class="bi bi-facebook"></i></a>
+                </div>
+                <div class="footer-other-pages mt-3">
+                    <p class="mb-1">Visita nuestras otras páginas:</p>
+                    <p class="fw-bold"><a href="https://www.miidt.uagro.mx/index.php" target="_blank">MIIDT</a></p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- SCRIPTS JS JQUERY & BOOTSTRAP CDN -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- LÓGICA JAVASCRIPT INTEGRADA -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+
+            // --- 1. LÓGICA DEL CARRUSEL EN TIRA ---
+            const container = document.getElementById('miidtCarousel');
+            const track = document.getElementById('carouselTrack');
+            if (container && track) {
+                const slides = track.querySelectorAll('.tira-carrusel-slide');
+                let currentIndex = 0;
+                const tiempoVisible = 4000;
+
+                if (slides.length > 1) {
+                    function moverTira() {
+                        currentIndex = (currentIndex + 1) % slides.length;
+                        track.style.transform = `translateX(-${currentIndex * 100}%)`;
+                    }
+
+                    let intervalo = setInterval(moverTira, tiempoVisible);
+
+                    container.addEventListener('mouseenter', () => clearInterval(intervalo));
+                    container.addEventListener('mouseleave', () => {
+                        intervalo = setInterval(moverTira, tiempoVisible);
+                    });
+                }
+            }
+
+            // --- 2. LÓGICA DE FLIP CARDS PARA PANTALLAS TÁCTILES ---
+            const flipCards = document.querySelectorAll('.flip-card');
+            flipCards.forEach(card => {
+                card.addEventListener('click', function() {
+                    this.classList.toggle('flipped');
+                });
+            });
+
+            // --- 3. DESPLEGABLE NAVBAR AL PASAR EL MOUSE (DROPDOWN HOVER) ---
+            const dropdown = document.querySelector('.nav-item.dropdown');
+            if (dropdown) {
+                dropdown.addEventListener('mouseenter', function() {
+                    if (window.innerWidth > 991) {
+                        const menu = this.querySelector('.dropdown-menu');
+                        const toggle = this.querySelector('.dropdown-toggle');
+                        menu.classList.add('show');
+                        toggle.setAttribute('aria-expanded', 'true');
+                    }
+                });
+                dropdown.addEventListener('mouseleave', function() {
+                    if (window.innerWidth > 991) {
+                        const menu = this.querySelector('.dropdown-menu');
+                        const toggle = this.querySelector('.dropdown-toggle');
+                        menu.classList.remove('show');
+                        toggle.setAttribute('aria-expanded', 'false');
+                    }
+                });
+            }
+
+
+            // --- 5. REGISTRO DEL SERVICE WORKER ---
+          window.addEventListener('load', () => {
+            if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('./sw.js')
+            .then(registro => {
+                console.log('Service Worker listo en segundo plano:', registro.scope);
+            })
+            .catch(error => {
+                console.error('Error al registrar Service Worker:', error);
+            });
+           }
+          });
+
+
+
+        });
+    </script>
+
+
+
+</body>
+</html>

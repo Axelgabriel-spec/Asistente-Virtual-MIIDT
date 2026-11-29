@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Normas y Reglamentos - UAGro & MIIDT</title>
+  <!-- FontAwesome Icons CDN -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+
+  <style>
+    :root {
+      --uagro-blue: #0c3c78;
+      --uagro-blue-dark: #082952;
+      --uagro-gold: #d4af37;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #f8fafc;
+      color: #334155;
+      margin: 0;
+      padding: 20px;
+    }
+
+    .container-normas {
+      max-width: 1100px;
+      margin: 10px auto;
+      background-color: #ffffff;
+      border-radius: 16px;
+      box-shadow: 0 4px 20px rgba(12, 60, 120, 0.08);
+      border: 1px solid #e2e8f0;
+      overflow: hidden;
+    }
+
+    /* Encabezado Principal */
+    .header-banner {
+      background: linear-gradient(135deg, var(--uagro-blue) 0%, var(--uagro-blue-dark) 100%);
+      color: #ffffff;
+      padding: 32px 25px;
+      text-align: center;
+      border-bottom: 4px solid var(--uagro-gold);
+    }
+
+    .header-banner h1 {
+      margin: 0 0 8px 0;
+      font-size: 1.55rem;
+      font-weight: 700;
+      color: var(--uagro-gold);
+      letter-spacing: 0.4px;
+    }
+
+    .header-banner p {
+      margin: 0;
+      font-size: 0.95rem;
+      color: #f1f5f9;
+    }
+
+    .content-body {
+      padding: 25px 30px 35px 30px;
+    }
+
+    /* Buscador rápido */
+    .buscador-normas-wrapper {
+      position: relative;
+      margin-bottom: 24px;
+    }
+
+    .buscador-normas {
+      width: 100%;
+      padding: 12px 16px 12px 42px;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      font-size: 0.95rem;
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .buscador-normas:focus {
+      border-color: var(--uagro-blue);
+      box-shadow: 0 0 0 3px rgba(12, 60, 120, 0.12);
+    }
+
+    .buscador-normas-wrapper i {
+      position: absolute;
+      left: 15px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #64748b;
+    }
+
+    /* Títulos de Sección */
+    .section-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--uagro-blue);
+      border-bottom: 2px solid #e2e8f0;
+      padding-bottom: 10px;
+      margin: 28px 0 18px 0;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .section-title:first-of-type {
+      margin-top: 5px;
+    }
+
+    .section-title i {
+      color: var(--uagro-gold);
+      font-size: 1.2rem;
+    }
+
+    /* Cuadrícula de Tarjetas */
+    .normas-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 18px;
+    }
+
+    .norma-card {
+      background-color: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-top: 3px solid var(--uagro-blue);
+      border-radius: 12px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-top-color 0.2s ease;
+    }
+
+    .norma-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 20px rgba(12, 60, 120, 0.1);
+      border-top-color: var(--uagro-gold);
+    }
+
+    .norma-title {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 0.96rem;
+      color: #1e293b;
+      line-height: 1.4;
+    }
+
+    .norma-title i {
+      color: var(--uagro-blue);
+      font-size: 1.1rem;
+      margin-top: 3px;
+      flex-shrink: 0;
+    }
+
+    .norma-subtext {
+      font-size: 0.85rem;
+      color: #64748b;
+      margin-top: 8px;
+      line-height: 1.45;
+    }
+
+    .btn-pdf {
+      background-color: var(--uagro-blue);
+      color: #ffffff;
+      border: none;
+      padding: 9px 14px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      width: 100%;
+      transition: background-color 0.2s ease, transform 0.15s ease;
+    }
+
+    .btn-pdf:hover {
+      background-color: var(--uagro-blue-dark);
+    }
+
+    .btn-pdf:active {
+      transform: scale(0.99);
+    }
+
+    .sin-resultados {
+      text-align: center;
+      color: #64748b;
+      font-weight: 600;
+      padding: 25px;
+      display: none;
+    }
+
+    /* Visor Modal Independiente */
+    .modal-pdf-overlay {
+      position: fixed;
+      inset: 0;
+      background-color: rgba(15, 23, 42, 0.65);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 9999;
+    }
+
+    .modal-pdf-box {
+      background-color: #ffffff;
+      width: 100%;
+      max-width: 960px;
+      height: 85vh;
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.25);
+    }
+
+    .modal-pdf-header {
+      background-color: var(--uagro-blue);
+      color: #ffffff;
+      padding: 14px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 3px solid var(--uagro-gold);
+    }
+
+    .modal-pdf-header h3 {
+      margin: 0;
+      font-size: 1rem;
+    }
+
+    .btn-cerrar-modal {
+      background: transparent;
+      border: none;
+      color: #ffffff;
+      font-size: 1.4rem;
+      cursor: pointer;
+      line-height: 1;
+    }
+
+    .modal-pdf-frame {
+      flex: 1;
+      width: 100%;
+      border: none;
+    }
+
+    @media (max-width: 768px) {
+      body {
+        padding: 10px;
+      }
+      .header-banner {
+        padding: 22px 16px;
+      }
+      .header-banner h1 {
+        font-size: 1.25rem;
+      }
+      .content-body {
+        padding: 18px 16px 25px 16px;
+      }
+      .normas-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container-normas">
+
+    <!-- ENCABEZADO PRINCIPAL -->
+    <div class="header-banner">
+      <h1>Sistema Interno para el Fortalecimiento de los Posgrados</h1>
+      <p>Normas, Reglamentos, Estatutos Aplicables y Procesos — UAGro / MIIDT</p>
+    </div>
+
+    <div class="content-body">
+
+      <!-- Buscador rápido -->
+      <div class="buscador-normas-wrapper">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <input type="text" id="filtroNormas" class="buscador-normas" placeholder="Buscar reglamento, estatuto, código o lineamiento...">
+      </div>
+
+      <div id="mensajeSinResultadosNormas" class="sin-resultados">
+        No se encontraron documentos normativos que coincidan con tu búsqueda.
+      </div>
+
+      <!-- MARCO NORMATIVO INSTITUCIONAL UAGRO -->
+      <h2 class="section-title">
+        <i class="fa-solid fa-landmark"></i> Normativa General UAGro
+      </h2>
+
+      <div class="normas-grid">
+
+        <!-- Ley Orgánica -->
+        <div class="norma-card">
+          <div class="norma-title">
+            <i class="fa-solid fa-scale-balanced"></i>
+            <span>Ley Orgánica</span>
+          </div>
+          <button onclick="verDocumentoPdf('pdf/ley_organica.pdf', 'Ley Orgánica UAGro')" class="btn-pdf">
+            <i class="fa-solid fa-file-pdf"></i> Ver PDF
+          </button>
+        </div>
+
+        <!-- Estatuto General -->
+        <div class="norma-card">
+          <div class="norma-title">
+            <i class="fa-solid fa-book"></i>
+            <span>Estatuto General</span>
+          </div>
+          <button onclick="verDocumentoPdf('pdf/2. Estatuto General.pdf', 'Estatuto General UAGro')" class="btn-pdf">
+            <i class="fa-solid fa-file-pdf"></i> Ver PDF
+          </button>
+        </div>
+
+        <!-- Reglamento General de Posgrado e Investigación -->
+        <div class="norma-card">
+          <div class="norma-title">
+            <i class="fa-solid fa-graduation-cap"></i>
+            <span>Reglamento General de Posgrado e Investigación</span>
+          </div>
+          <button onclick="verDocumentoPdf('pdf/Reglamento_Posgrado_Investigacion-1.pdf', 'Reglamento General de Posgrado e Investigación')" class="btn-pdf">
+            <i class="fa-solid fa-file-pdf"></i> Ver PDF
+          </button>
+        </div>
+
+        <!-- Reglamento Escolar -->
+        <div class="norma-card">
+          <div class="norma-title">
+            <i class="fa-solid fa-paste"></i>
+            <span>Reglamento Escolar</span>
+          </div>
+          <button onclick="verDocumentoPdf('pdf/9. Reglamento Escolar de la Universidad Autonoma de Guerrero.pdf', 'Reglamento Escolar UAGro')" class="btn-pdf">
+            <i class="fa-solid fa-file-pdf"></i> Ver PDF
+          </button>
+        </div>
+
+      </div>
+
+      <!-- PLANES, MODELOS Y SISTEMAS INSTITUCIONALES -->
+      <h2 class="section-title">
+        <i class="fa-solid fa-diagram-project"></i> Modelos y Políticas Institucionales
+      </h2>
+
+      <div class="normas-grid">
+
+        <!-- SACP-UAGro 2020 -->
+        <div class="norma-card">
+          <div>
+            <div class="norma-title">
+              <i class="fa-solid fa-chart-line"></i>
+              <span>SACP-UAGro 2020</span>
+            </div>
+            <div class="norma-subtext">Objetivo, Políticas y estrategias institucionales, Resultados y vinculación.</div>
+          </div>
+          <button onclick="verDocumentoPdf('pdf/Sistema-Interno-de-Aseguramiento-de-la-Calidad.pdf', 'SACP-UAGro 2020')" class="btn-pdf">
+            <i class="fa-solid fa-file-pdf"></i> Ver PDF
+          </button>
+        </div>
+
+        <!-- Modelo Educativo -->
+        <div class="norma-card">
+          <div class="norma-title">
+            <i class="fa-solid fa-chalkboard-user"></i>
+            <span>Modelo Educativo</span>
+          </div>
+          <button onclick="verDocumentoPdf('pdf/Modelo_Educativo_de_la_UAGro.pdf', 'Modelo Educativo UAGro')" class="btn-pdf">
+            <i class="fa-solid fa-file-pdf"></i> Ver PDF
+          </button>
+        </div>
+
+        <!-- PDI -->
+        <div class="norma-card">
+          <div>
+            <div class="norma-title">
+              <i class="fa-solid fa-compass"></i>
+              <span>Plan de Desarrollo Institucional (PDI)</span>
+            </div>
+            <div class="norma-subtext">Tendencias y paradigmas emergentes, responsabilidad social.</div>
+          </div>
+          <button onclick="verDocumentoPdf('pdf/PDI2017-2021.pdf', 'Plan de Desarrollo Institucional')" class="btn-pdf">
+            <i class="fa-solid fa-file-pdf"></i> Ver PDF
+          </button>
+        </div>
+
+      </div>
+
+      <!-- ÉTICA, DERECHOS HUMANOS E IGUALDAD DE GÉNERO -->
+      <h2 class="section-title">
+        <i class="fa-solid fa-shield-halved"></i> Ética, Derechos Humanos e Igualdad
+      </h2>
+
+      <div class="normas-grid">
+
+        <!-- Código de Ética UAGro -->
+        <div class="norma-card">
+          <div class="norma-title">
+            <i class="fa-solid fa-section"></i>
+            <span>Código de Ética de la UAGro</span>
+          </div>
+          <button onclick="verDocumentoPdf('pdf/20210810_CodigoEticaMIIDT_Final.pdf', 'Código de Ética de la UAGro')" class="btn-pdf">
+            <i class="fa-solid fa-file-pdf"></i> Ver PDF
+          </button>
+        </div>
+
+        <!-- Protocolo de Actuación Género -->
+        <div class="norma-card">
+          <div class="norma-title">
+            <i class="fa-solid fa-hand-handshake-angle"></i>
+            <span>Protocolo de Actuación para la Prevención, Atención y Sanción del Acoso y Hostigamiento de Género</span>
+          </div>
+          <button onclick="verDocumentoPdf('pdf/Protocolos-para-la-atencion-de-casos.pdf', 'Protocolo de Actuación Género')" class="btn-pdf">
+            <i class="fa-solid fa-file-pdf"></i> Ver PDF
+          </button>
+        </div>
+
+        <!-- Reglamento Defensoría DDHH -->
+        <div class="norma-card">
+          <div class="norma-title">
+            <i class="fa-solid fa-users-viewfinder"></i>
+            <span>Reglamento de la Defensoría de los Derechos Humanos y Universitarios</span>
+          </div>
+          <button onclick="verDocumentoPdf('pdf/23. Reglamento de la Defensoria de los Derechos Humanos y Universitarios.pdf', 'Reglamento Defensoría DDHH')" class="btn-pdf">
+            <i class="fa-solid fa-file-pdf"></i> Ver PDF
+          </button>
+        </div>
+
+        <!-- Reglamento Prevención Acoso -->
+        <div class="norma-card">
+          <div class="norma-title">
+            <i class="fa-solid fa-gavel"></i>
+            <span>Reglamento de Prevención, Atención y Sanción de Acoso y Hostigamiento de Género</span>
+          </div>
+          <button onclick="verDocumentoPdf('pdf/Reglamentos-para-la-atencion-de-casos.pdf', 'Reglamento Prevención y Sanción de Acoso')" class="btn-pdf">
+            <i class="fa-solid fa-file-pdf"></i> Ver PDF
+          </button>
+        </div>
+
+      </div>
+
+      <!-- NORMATIVA ESPECÍFICA DEL PROGRAMA MIIDT -->
+      <h2 class="section-title">
+        <i class="fa-solid fa-gears"></i> Normativa Interna MIIDT
+      </h2>
+
+      <div class="normas-grid">
+
+        <!-- Código de Ética Servidores Públicos MIIDT -->
+        <div class="norma-card">
+          <div class="norma-title">
+            <i class="fa-solid fa-user-tie"></i>
+            <span>Código de Ética, Integridad y Conducta de los Servidores Públicos de la MIIDT</span>
+          </div>
+          <button onclick="verDocumentoPdf('pdf/20210810_CodigoEticaMIIDT_Final.pdf', 'Código de Ética Servidores Públicos MIIDT')" class="btn-pdf">
+            <i class="fa-solid fa-file-pdf"></i> Ver PDF
+          </button>
+        </div>
+
+        <!-- Reglamento Interno MIIDT -->
+        <div class="norma-card">
+          <div class="norma-title">
+            <i class="fa-solid fa-file-contract"></i>
+            <span>Reglamento Interno de la MIIDT</span>
+          </div>
+          <button onclick="verDocumentoPdf('pdf/20210814_ReglamentoMIIDT.pdf', 'Reglamento Interno MIIDT')" class="btn-pdf">
+            <i class="fa-solid fa-file-pdf"></i> Ver PDF
+          </button>
+        </div>
+
+        <!-- Lineamientos Red de Egresados -->
+        <div class="norma-card">
+          <div class="norma-title">
+            <i class="fa-solid fa-network-wired"></i>
+            <span>Lineamientos de la Red de Egresados de la MIIDT</span>
+          </div>
+          <button onclick="verDocumentoPdf('pdf/20210814_LineamientosRedEgresados.pdf', 'Lineamientos Red de Egresados MIIDT')" class="btn-pdf">
+            <i class="fa-solid fa-file-pdf"></i> Ver PDF
+          </button>
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Visor Modal de respaldo cuando se abre fuera del asistente -->
+  <div id="modalNormaPdf" class="modal-pdf-overlay" onclick="if(event.target === this) cerrarModalNorma()">
+    <div class="modal-pdf-box">
+      <div class="modal-pdf-header">
+        <h3 id="tituloNormaPdf">Documento Normativo</h3>
+        <button class="btn-cerrar-modal" onclick="cerrarModalNorma()" aria-label="Cerrar">&times;</button>
+      </div>
+      <iframe id="iframeNormaPdf" class="modal-pdf-frame" src="" title="Visor PDF"></iframe>
+    </div>
+  </div>
+
+  <!-- JAVASCRIPT DE LA PÁGINA DE NORMAS Y REGLAMENTOS -->
+  <script>
+    // Abrir PDF en el visor global del asistente o en modal interno
+    function verDocumentoPdf(pdfUrl, titulo) {
+      if (window.parent && window.parent !== window && typeof window.parent.openPdfModal === 'function') {
+        window.parent.openPdfModal(pdfUrl, titulo);
+        return;
+      }
+
+      const enSubcarpeta = window.location.pathname.includes('/independiente/');
+      const rutaFinal = (enSubcarpeta && !pdfUrl.startsWith('../') && !pdfUrl.startsWith('http'))
+        ? '../' + pdfUrl
+        : pdfUrl;
+
+      const modal = document.getElementById('modalNormaPdf');
+      const iframe = document.getElementById('iframeNormaPdf');
+      const tituloEl = document.getElementById('tituloNormaPdf');
+
+      if (modal && iframe && tituloEl) {
+        tituloEl.textContent = titulo;
+        iframe.src = rutaFinal;
+        modal.style.display = 'flex';
+      } else {
+        window.open(rutaFinal, '_blank');
+      }
+    }
+
+    function cerrarModalNorma() {
+      const modal = document.getElementById('modalNormaPdf');
+      const iframe = document.getElementById('iframeNormaPdf');
+      if (modal) modal.style.display = 'none';
+      if (iframe) iframe.src = '';
+    }
+
+    // Filtro en tiempo real por título, descripción o sección
+    document.addEventListener('DOMContentLoaded', function() {
+      const inputFiltro = document.getElementById('filtroNormas');
+      const grids = document.querySelectorAll('.normas-grid');
+      const mensajeVacio = document.getElementById('mensajeSinResultadosNormas');
+
+      if (inputFiltro) {
+        inputFiltro.addEventListener('input', function() {
+          const texto = this.value.toLowerCase().trim();
+          let totalVisibles = 0;
+
+          grids.forEach(grid => {
+            const cards = grid.querySelectorAll('.norma-card');
+            const tituloSeccion = grid.previousElementSibling;
+            let visiblesEnSeccion = 0;
+
+            cards.forEach(card => {
+              const coincide = card.textContent.toLowerCase().includes(texto);
+              card.style.display = coincide ? 'flex' : 'none';
+              if (coincide) {
+                visiblesEnSeccion++;
+                totalVisibles++;
+              }
+            });
+
+            // Oculta el encabezado de la sección si ninguna tarjeta coincide
+            if (tituloSeccion && tituloSeccion.classList.contains('section-title')) {
+              tituloSeccion.style.display = visiblesEnSeccion > 0 ? 'flex' : 'none';
+            }
+            grid.style.display = visiblesEnSeccion > 0 ? 'grid' : 'none';
+          });
+
+          if (mensajeVacio) {
+            mensajeVacio.style.display = totalVisibles === 0 ? 'block' : 'none';
+          }
+        });
+      }
+    });
+
+    // Registro del Service Worker para funcionamiento offline
+    window.addEventListener('load', () => {
+      if ('serviceWorker' in navigator) {
+        navigator.serviceWorker.register('../sw.js')
+          .catch(error => console.error('Error al registrar Service Worker:', error));
+      }
+    });
+  </script>
+
+  
+
+</body>
+</html>

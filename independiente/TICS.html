@@ -1,0 +1,968 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Repositorio de Tesis - TICs | MIIDT UAGro</title>
+    
+    <!-- Bootstrap CSS CDN -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons & FontAwesome CDN -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+          /* =========================================================================
+   ESTILOS GENERALES Y VARIABLES INSTITUCIONALES (MIIDT - UAGro)
+   ========================================================================= */
+:root {
+    --uagro-blue: #0c3c78;
+    --uagro-blue-dark: #082952;
+    --uagro-gold: #d4af37;
+    --bg-light: #f8fafc;
+    --text-main: #334155;
+    --text-muted: #64748b;
+}
+
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--bg-light);
+    color: var(--text-main);
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+}
+
+/* =========================================================================
+   1. NAVBAR / BARRA DE NAVEGACIÓN UNIFICADA
+   ========================================================================= */
+.navbar {
+    background-color: var(--uagro-blue) !important;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
+}
+
+.nav-link {
+    font-weight: 500;
+    color: #ffffff !important;
+    transition: color 0.2s ease;
+}
+
+.nav-link:hover, .nav-link.active {
+    color: var(--uagro-gold) !important;
+}
+
+.dropdown-menu {
+    border: none;
+    border-radius: 10px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+}
+
+.dropdown-item:hover {
+    background-color: #eff6ff;
+    color: var(--uagro-blue);
+    font-weight: 600;
+}
+
+/* =========================================================================
+   2. BANNER SUPERIOR ESTÁTICO (SIN ZOOM NI RECORTE DE TEXTO)
+   ========================================================================= */
+.banner-principal-estatico {
+    width: 100%;
+    background-color: var(--uagro-blue);
+    overflow: hidden;
+}
+
+.banner-principal-estatico img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+/* Encabezado interno para páginas de LIES (Construcción, Geomática, TICs) */
+.header-lies {
+    background: linear-gradient(135deg, var(--uagro-blue) 0%, var(--uagro-blue-dark) 100%);
+    color: #ffffff;
+    padding: 40px 20px;
+    border-bottom: 4px solid var(--uagro-gold);
+    margin-bottom: 30px;
+}
+
+.header-lies h1 {
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+/* =========================================================================
+   3. CARRUSEL EN TIRA (CORREGIDO PARA QUE NO SE SALGA NI SE TRABE)
+   ========================================================================= */
+.tira-carrusel-contenedor {
+    width: 95%;
+    max-width: 1100px;
+    margin: 40px auto;
+    overflow: hidden;
+    position: relative;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    background-color: var(--uagro-blue);
+}
+
+.tira-carrusel-track {
+    display: flex;
+    flex-wrap: nowrap;
+    width: 100%;
+    transition: transform 0.7s cubic-bezier(0.25, 0.8, 0.25, 1);
+    will-change: transform;
+}
+
+.tira-carrusel-slide {
+    flex: 0 0 100%;
+    width: 100%;
+    max-width: 100%;
+    overflow: hidden;
+}
+
+.tira-carrusel-slide img {
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    display: block;
+    object-fit: contain;
+}
+
+/* =========================================================================
+   4. TEXTO PRINCIPAL Y TARJETAS FLIP (INICIO)
+   ========================================================================= */
+.texto-index {
+    max-width: 900px;
+    margin: 40px auto 30px auto;
+    padding: 0 20px;
+    text-align: justify;
+    line-height: 1.7;
+    font-size: 1.05rem;
+    color: #475569;
+}
+
+.cartas-chidas {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 25px;
+    max-width: 1200px;
+    margin: 30px auto;
+    padding: 0 20px;
+}
+
+.flip-card {
+    background-color: transparent;
+    width: 320px;
+    height: 380px;
+    perspective: 1000px;
+    cursor: pointer;
+}
+
+.flip-card-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    text-align: center;
+    transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+    transform-style: preserve-3d;
+    border-radius: 16px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+}
+
+.flip-card:hover .flip-card-inner,
+.flip-card.flipped .flip-card-inner {
+    transform: rotateY(180deg);
+}
+
+.flip-card-front, .flip-card-back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    -webkit-backface-visibility: hidden;
+    backface-visibility: hidden;
+    border-radius: 16px;
+    overflow: hidden;
+    border: 1px solid #e2e8f0;
+}
+
+.flip-card-front {
+    background-color: #ffffff;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.flip-card-front img {
+    width: 100%;
+    height: 240px;
+    object-fit: cover;
+}
+
+.flip-card-front h3 {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--uagro-blue);
+    margin: auto 15px;
+    padding: 10px 0;
+}
+
+.flip-card-back {
+    background-color: var(--uagro-blue);
+    color: #ffffff;
+    transform: rotateY(180deg);
+    padding: 30px 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.flip-card-back h3 {
+    font-size: 1.4rem;
+    margin-bottom: 15px;
+    color: var(--uagro-gold);
+    font-weight: 700;
+}
+
+.flip-card-back p {
+    font-size: 0.88rem;
+    line-height: 1.5;
+    text-align: justify;
+    margin: 0;
+}
+
+/* =========================================================================
+   5. REPOSITORIO DE TESIS, BUSCADOR Y FILTROS (CSR, GEOMÁTICA, TICS)
+   ========================================================================= */
+.sidebar-filtros {
+    background: #ffffff;
+    border-radius: 14px;
+    padding: 20px;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+}
+
+.filter-year {
+    border-radius: 8px;
+    margin-bottom: 6px;
+    font-weight: 500;
+    color: var(--text-main);
+    transition: all 0.2s ease;
+}
+
+.filter-year:hover {
+    background-color: #eff6ff;
+    color: var(--uagro-blue);
+}
+
+.filter-year.active {
+    background-color: var(--uagro-blue) !important;
+    border-color: var(--uagro-blue) !important;
+    color: #ffffff !important;
+}
+
+.tesis-card .card {
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    overflow: hidden;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+    background-color: #ffffff;
+    height: 100%;
+}
+
+.tesis-card .card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 25px rgba(12, 60, 120, 0.12);
+}
+
+.tesis-portada-wrapper {
+    height: 220px;
+    background-color: #f1f5f9;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.tesis-portada-wrapper img {
+    max-height: 100%;
+    width: auto;
+    object-fit: contain;
+    transition: transform 0.3s ease;
+}
+
+.tesis-card .card:hover .tesis-portada-wrapper img {
+    transform: scale(1.03);
+}
+
+.btn-uagro {
+    background-color: var(--uagro-blue);
+    color: #ffffff;
+    border: none;
+    font-weight: 600;
+    border-radius: 8px;
+    transition: background-color 0.2s ease;
+}
+
+.btn-uagro:hover {
+    background-color: var(--uagro-blue-dark);
+    color: #ffffff;
+}
+
+.btn-uagro-outline {
+    border: 1.5px solid var(--uagro-blue);
+    color: var(--uagro-blue);
+    font-weight: 600;
+    border-radius: 8px;
+    background: transparent;
+}
+
+.btn-uagro-outline:hover {
+    background-color: var(--uagro-blue);
+    color: #ffffff;
+}
+
+/* =========================================================================
+   6. RECURSOS Y PIE DE PÁGINA (FOOTER)
+   ========================================================================= */
+.texto-recursos {
+    text-align: center;
+    margin: 40px 0;
+    font-size: 1.1rem;
+    font-weight: 600;
+}
+
+.texto-recursos a {
+    color: var(--uagro-blue);
+    text-decoration: underline;
+    font-weight: 700;
+}
+
+.miidt-footer {
+    background-color: var(--uagro-blue);
+    color: #ffffff;
+    padding: 40px 20px 20px 20px;
+    margin-top: 60px;
+}
+
+.miidt-footer-content {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 30px;
+}
+
+.footer-contact h6, .footer-follow h6 {
+    color: var(--uagro-gold);
+    font-weight: 700;
+    font-size: 1.1rem;
+    margin-bottom: 15px;
+}
+
+.footer-contact p {
+    margin-bottom: 8px;
+    font-size: 0.9rem;
+    line-height: 1.4;
+}
+
+.footer-follow a {
+    color: #ffffff;
+    font-size: 1.8rem;
+    transition: color 0.2s ease;
+}
+
+.footer-follow a:hover {
+    color: var(--uagro-gold);
+}
+
+.footer-other-pages a {
+    color: #ffffff;
+    font-size: 1.1rem;
+    text-decoration: underline;
+}
+
+/* =========================================================================
+   7. RESPONSIVO PARA MÓVILES
+   ========================================================================= */
+@media (max-width: 768px) {
+    .flip-card {
+        width: 100%;
+        max-width: 340px;
+        height: 360px;
+    }
+    .miidt-footer-content {
+        flex-direction: column;
+    }
+    .tira-carrusel-contenedor {
+        width: 100%;
+        border-radius: 0;
+    }
+}
+    </style>
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+        <div class="container-fluid px-4">
+            <!-- LOGO SOLO IMAGEN PNG -->
+            <a href="#" class="navbar-brand d-flex align-items-center gap-2 text-decoration-none">
+                <img src="../miidt/uagro.png" 
+                    alt="Logo MIIDT" 
+                    style="height: 40px; width: auto; object-fit: contain;" 
+                    onerror="this.onerror=null; this.src='https://via.placeholder.com/120x40/0c3c78/FFFFFF?text=MIIDT';">
+                  
+            </a>
+            <!-- Botón responsive -->
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav"
+                    aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <!-- Menú -->
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a href="RepositorioMiidt.html" class="nav-link">Inicio</a>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a href="#" class="nav-link dropdown-toggle active" id="navbarDropdownLies" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                            LIES
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="navbarDropdownLies">
+                            <li><a href="Construcción.html" class="dropdown-item">CSR</a></li>
+                            <li><a href="Geomatica.html" class="dropdown-item">Geomática</a></li>
+                            <li><a href="TICS.html" class="dropdown-item active">TICs</a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Estructura del Carrusel -->
+<div class="carousel-container">
+  <div class="carousel-slide active">
+    <img src="../miidt/banner 5.png" alt="Primer banner publicitario de la empresa" width="840" height="100">
+   </div>
+  
+</div>
+
+    <!-- BARRA DE BÚSQUEDA -->
+    <div class="container my-4">
+        <form onsubmit="return false;" class="position-relative search-form">
+            <input type="hidden" id="linea-investigacion" value="TICs">
+            <input type="text"
+                   id="input-busqueda"
+                   name="busqueda"
+                   class="form-control ps-5"
+                   placeholder="Buscar por título, autor, director o año..."
+                   value="">
+            <i class="fas fa-search position-absolute top-50 start-0 translate-middle-y text-secondary ms-3"></i>
+        </form>
+    </div>
+
+    <!-- CONTENEDOR PRINCIPAL DE TESIS -->
+    <section class="container my-4">
+        <div class="row">
+            <!-- Columna Principal: Resultados -->
+            <div class="col-12 col-xl-9 mb-4 order-xl-1 order-2">
+                <div class="card shadow-sm contenedor-resultados p-3 p-md-4">
+                    <h5 class="text-secondary mb-3 resultado-header d-flex justify-content-between align-items-center">
+                        <span>Resultado de la búsqueda</span>
+                        <span id="contador-tesis" class="badge bg-primary rounded-pill">9 Tesis mostradas</span>
+                    </h5>
+
+                    <div id="resultados-lista">
+                        
+                        <!-- Tesis 1 -->
+                        <div class="card mb-3 shadow-sm tesis-card">
+                            <div class="row g-0">
+                                <div class="col-12 col-md-3 col-lg-2 text-center tesis-card-img-container">
+                                    <img src="uploads/portadas/Linea_TICs/Luis-Antonio.webp" class="img-fluid" alt="Portada de Tesis"
+                                         onerror="this.onerror=null; this.src='https://via.placeholder.com/140x190/0c3c78/FFFFFF?text=Tesis+TIC';">
+                                </div>
+                                <div class="col-12 col-md-9 col-lg-10">
+                                    <div class="card-body">
+                                        <h5 class="card-title fw-bold">Desarrollo de una aplicación web para sistematizar el control del proceso de cotización y renta de transportes en la agencia de Viajes Quality</h5>
+                                        <p class="card-text mb-1"><b>Autor:</b> Luis Antonio García Castillo</p>
+                                        <p class="card-text mb-1"><b>Director:</b> Arnulfo Catalán Villegas</p>
+                                        <p class="card-text mb-1"><b>Línea de investigación:</b> TICs</p>
+                                        <p class="card-text mb-1"><b>Estado:</b> Digital y Físico</p>
+                                        <p class="card-text mb-1"><b>Año de registro:</b> 2025</p>
+                                        <div class="mt-3 d-flex flex-column flex-md-row justify-content-start justify-content-md-between gap-2">
+                                            <button class="btn btn-danger btn-sm ver-portada-btn"
+                                                    data-bs-toggle="modal"
+                                                    data-bs-target="#modalPortada"
+                                                    data-imagen-popup="assets/img/popups/linea_TICs/luis-antonio-garcia-castillo.jpg"
+                                                    data-titulo="Desarrollo de una aplicación web para sistematizar el control del proceso de cotización y renta de transportes en la agencia de Viajes Quality">
+                                                <i class="fas fa-image me-1"></i> Visualizar Portada
+                                            </button>
+                                            <a href="https://drive.google.com/file/d/1VaxkOexTEl9EDhuxMQuyp0KGjn4x0VH1/view"
+                                               class="btn btn-primary btn-sm"
+                                               target="_blank"
+                                               rel="noopener noreferrer">
+                                                <i class="fas fa-file-pdf me-1"></i> Vista previa PDF
+                                            </a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Tesis 2 -->
+                        <div class="card mb-3 shadow-sm tesis-card">
+                            <div class="row g-0">
+                                <div class="col-12 col-md-3 col-lg-2 text-center tesis-card-img-container">
+                                    <img src="uploads/portadas/Linea_TICs/Luis-Jose.webp" class="img-fluid" alt="Portada de Tesis"
+                                         onerror="this.onerror=null; this.src='https://via.placeholder.com/140x190/0c3c78/FFFFFF?text=Tesis+TIC';">
+                                </div>
+                                <div class="col-12 col-md-9 col-lg-10">
+                                    <div class="card-body">
+                                        <h5 class="card-title fw-bold">Sistema predictivo para la identificación de úlceras en el pie diabético utilizando Deep Learning</h5>
+                                        <p class="card-text mb-1"><b>Autor:</b> Luis Jose Mejia Ramos</p>
+                                        <p class="card-text mb-1"><b>Director:</b> Gustavo Adolfo Alonso Silverio</p>
+                                        <p class="card-text mb-1"><b>Línea de investigación:</b> TICs</p>
+                                        <p class="card-text mb-1"><b>Estado:</b> Digital y Físico</p>
+                                        <p class="card-text mb-1"><b>Año de registro:</b> 2025</p>
+                                        <div class="mt-3 d-flex flex-column flex-md-row justify-content-start justify-content-md-between gap-2">
+                                            <button class="btn btn-danger btn-sm ver-portada-btn"
+                                                    data-bs-toggle="modal"
+                                                    data-bs-target="#modalPortada"
+                                                    data-imagen-popup="assets/img/popups/linea_TICs/luis-jose-mejia-ramos.png"
+                                                    data-titulo="Sistema predictivo para la identificación de úlceras en el pie diabético utilizando Deep Learning">
+                                                <i class="fas fa-image me-1"></i> Visualizar Portada
+                                            </button>
+                                            <a href="https://drive.google.com/file/d/1JlIPR1Ogz6l4O7Ff9AuhBE8PNgEosg8B/view"
+                                               class="btn btn-primary btn-sm"
+                                               target="_blank"
+                                               rel="noopener noreferrer">
+                                                <i class="fas fa-file-pdf me-1"></i> Vista previa PDF
+                                            </a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Tesis 3 -->
+                        <div class="card mb-3 shadow-sm tesis-card">
+                            <div class="row g-0">
+                                <div class="col-12 col-md-3 col-lg-2 text-center tesis-card-img-container">
+                                    <img src="uploads/portadas/Linea_TICs/Maritza-Echeverria.webp" class="img-fluid" alt="Portada de Tesis"
+                                         onerror="this.onerror=null; this.src='https://via.placeholder.com/140x190/0c3c78/FFFFFF?text=Tesis+TIC';">
+                                </div>
+                                <div class="col-12 col-md-9 col-lg-10">
+                                    <div class="card-body">
+                                        <h5 class="card-title fw-bold">Prototipo de un VANT con sistema de energía durable</h5>
+                                        <p class="card-text mb-1"><b>Autor:</b> Maritza Echeverria Santana</p>
+                                        <p class="card-text mb-1"><b>Director:</b> René Edmundo Cuevas Valencia</p>
+                                        <p class="card-text mb-1"><b>Línea de investigación:</b> TICs</p>
+                                        <p class="card-text mb-1"><b>Estado:</b> Digital y Físico</p>
+                                        <p class="card-text mb-1"><b>Año de registro:</b> 2025</p>
+                                        <div class="mt-3 d-flex flex-column flex-md-row justify-content-start justify-content-md-between gap-2">
+                                            <button class="btn btn-danger btn-sm ver-portada-btn"
+                                                    data-bs-toggle="modal"
+                                                    data-bs-target="#modalPortada"
+                                                    data-imagen-popup="assets/img/popups/linea_TICs/maritza-echeverria-santana.png"
+                                                    data-titulo="Prototipo de un VANT con sistema de energía durable">
+                                                <i class="fas fa-image me-1"></i> Visualizar Portada
+                                            </button>
+                                            <a href="https://drive.google.com/file/d/12pFBDU6Q8AsLvxxfOPy_n-mZ34LhEZKm/view"
+                                               class="btn btn-primary btn-sm"
+                                               target="_blank"
+                                               rel="noopener noreferrer">
+                                                <i class="fas fa-file-pdf me-1"></i> Vista previa PDF
+                                            </a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Tesis 4 -->
+                        <div class="card mb-3 shadow-sm tesis-card">
+                            <div class="row g-0">
+                                <div class="col-12 col-md-3 col-lg-2 text-center tesis-card-img-container">
+                                    <img src="uploads/portadas/Linea_TICs/Areli-Torres.webp" class="img-fluid" alt="Portada de Tesis"
+                                         onerror="this.onerror=null; this.src='https://via.placeholder.com/140x190/0c3c78/FFFFFF?text=Tesis+TIC';">
+                                </div>
+                                <div class="col-12 col-md-9 col-lg-10">
+                                    <div class="card-body">
+                                        <h5 class="card-title fw-bold">Generación de indicadores de los posgrados de la UAGro mediante una aplicación web</h5>
+                                        <p class="card-text mb-1"><b>Autor:</b> Areli Torres Garcia</p>
+                                        <p class="card-text mb-1"><b>Director:</b> Arnulfo Catalán Villegas</p>
+                                        <p class="card-text mb-1"><b>Línea de investigación:</b> TICs</p>
+                                        <p class="card-text mb-1"><b>Estado:</b> Digital y Físico</p>
+                                        <p class="card-text mb-1"><b>Año de registro:</b> 2025</p>
+                                        <div class="mt-3 d-flex flex-column flex-md-row justify-content-start justify-content-md-between gap-2">
+                                            <button class="btn btn-danger btn-sm ver-portada-btn"
+                                                    data-bs-toggle="modal"
+                                                    data-bs-target="#modalPortada"
+                                                    data-imagen-popup="assets/img/popups/linea_TICs/areli-torres-garcia.png"
+                                                    data-titulo="Generación de indicadores de los posgrados de la UAGro mediante una aplicación web">
+                                                <i class="fas fa-image me-1"></i> Visualizar Portada
+                                            </button>
+                                            <a href="https://drive.google.com/file/d/1mvPh_ecE3Jp3wC-MWZCijncP4KTz2po2/view?usp=sharing"
+                                               class="btn btn-primary btn-sm"
+                                               target="_blank"
+                                               rel="noopener noreferrer">
+                                                <i class="fas fa-file-pdf me-1"></i> Vista previa PDF
+                                            </a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Tesis 5 -->
+                        <div class="card mb-3 shadow-sm tesis-card">
+                            <div class="row g-0">
+                                <div class="col-12 col-md-3 col-lg-2 text-center tesis-card-img-container">
+                                    <img src="uploads/portadas/Linea_TICs/Carlos-alvarez.webp" class="img-fluid" alt="Portada de Tesis"
+                                         onerror="this.onerror=null; this.src='https://via.placeholder.com/140x190/0c3c78/FFFFFF?text=Tesis+TIC';">
+                                </div>
+                                <div class="col-12 col-md-9 col-lg-10">
+                                    <div class="card-body">
+                                        <h5 class="card-title fw-bold">Herramienta de monitoreo para prevenir filtraciones de datos en una API RESTful</h5>
+                                        <p class="card-text mb-1"><b>Autor:</b> Carlos Alvarez Carmona</p>
+                                        <p class="card-text mb-1"><b>Director:</b> René Edmundo Cuevas Valencia</p>
+                                        <p class="card-text mb-1"><b>Línea de investigación:</b> TICs</p>
+                                        <p class="card-text mb-1"><b>Estado:</b> Físico</p>
+                                        <p class="card-text mb-1"><b>Año de registro:</b> 2025</p>
+                                        <div class="mt-3 d-flex flex-column flex-md-row justify-content-start justify-content-md-between gap-2">
+                                            <button class="btn btn-danger btn-sm ver-portada-btn"
+                                                    data-bs-toggle="modal"
+                                                    data-bs-target="#modalPortada"
+                                                    data-imagen-popup="assets/img/popups/linea_TICs/carlos-alvarez-carmona.png"
+                                                    data-titulo="Herramienta de monitoreo para prevenir filtraciones de datos en una API RESTful">
+                                                <i class="fas fa-image me-1"></i> Visualizar Portada
+                                            </button>
+                                            <a href="https://drive.google.com/file/d/1sKpFaHV_lxkaqrf-9wZzCpLt-5Nt4Qle/view"
+                                               class="btn btn-primary btn-sm"
+                                               target="_blank"
+                                               rel="noopener noreferrer">
+                                                <i class="fas fa-file-pdf me-1"></i> Vista previa PDF
+                                            </a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Tesis 6 -->
+                        <div class="card mb-3 shadow-sm tesis-card">
+                            <div class="row g-0">
+                                <div class="col-12 col-md-3 col-lg-2 text-center tesis-card-img-container">
+                                    <img src="uploads/portadas/Linea_TICs/Janet-nava.webp" class="img-fluid" alt="Portada de Tesis"
+                                         onerror="this.onerror=null; this.src='https://via.placeholder.com/140x190/0c3c78/FFFFFF?text=Tesis+TIC';">
+                                </div>
+                                <div class="col-12 col-md-9 col-lg-10">
+                                    <div class="card-body">
+                                        <h5 class="card-title fw-bold">Sistema de creación y administración de los sitios web de la Universidad Autónoma de Guerrero</h5>
+                                        <p class="card-text mb-1"><b>Autor:</b> Janet Guadalupe Nava Rendon</p>
+                                        <p class="card-text mb-1"><b>Director:</b> Arnulfo Catalán Villegas</p>
+                                        <p class="card-text mb-1"><b>Línea de investigación:</b> TICs</p>
+                                        <p class="card-text mb-1"><b>Estado:</b> Digital y Físico</p>
+                                        <p class="card-text mb-1"><b>Año de registro:</b> 2025</p>
+                                        <div class="mt-3 d-flex flex-column flex-md-row justify-content-start justify-content-md-between gap-2">
+                                            <button class="btn btn-danger btn-sm ver-portada-btn"
+                                                    data-bs-toggle="modal"
+                                                    data-bs-target="#modalPortada"
+                                                    data-imagen-popup="assets/img/popups/linea_TICs/janet-guadalupe-nava-rendon.webp"
+                                                    data-titulo="Sistema de creación y administración de los sitios web de la Universidad Autónoma de Guerrero">
+                                                <i class="fas fa-image me-1"></i> Visualizar Portada
+                                            </button>
+                                            <a href="https://drive.google.com/file/d/1CdQ-D4IVUkrKOr_ts_ADJjcU8LzJtN7y/view?usp=sharing"
+                                               class="btn btn-primary btn-sm"
+                                               target="_blank"
+                                               rel="noopener noreferrer">
+                                                <i class="fas fa-file-pdf me-1"></i> Vista previa PDF
+                                            </a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Tesis 7 -->
+                        <div class="card mb-3 shadow-sm tesis-card">
+                            <div class="row g-0">
+                                <div class="col-12 col-md-3 col-lg-2 text-center tesis-card-img-container">
+                                    <img src="uploads/portadas/Linea_TICs/israel-nieto.webp" class="img-fluid" alt="Portada de Tesis"
+                                         onerror="this.onerror=null; this.src='https://via.placeholder.com/140x190/0c3c78/FFFFFF?text=Tesis+TIC';">
+                                </div>
+                                <div class="col-12 col-md-9 col-lg-10">
+                                    <div class="card-body">
+                                        <h5 class="card-title fw-bold">Detección de asimetrías en la marcha y su correlación con la predisposición al Alzheimer mediante Inteligencia Artificial</h5>
+                                        <p class="card-text mb-1"><b>Autor:</b> Israel Edgar Nieto Granados</p>
+                                        <p class="card-text mb-1"><b>Director:</b> Antonio Alarcón Paredes</p>
+                                        <p class="card-text mb-1"><b>Línea de investigación:</b> TICs</p>
+                                        <p class="card-text mb-1"><b>Estado:</b> Físico</p>
+                                        <p class="card-text mb-1"><b>Año de registro:</b> 2025</p>
+                                        <div class="mt-3 d-flex flex-column flex-md-row justify-content-start justify-content-md-between gap-2">
+                                            <button class="btn btn-danger btn-sm ver-portada-btn"
+                                                    data-bs-toggle="modal"
+                                                    data-bs-target="#modalPortada"
+                                                    data-imagen-popup="assets/img/popups/linea_TICs/israel-edgar-nieto-granados.webp"
+                                                    data-titulo="Detección de asimetrías en la marcha y su correlación con la predisposición al Alzheimer mediante Inteligencia Artificial">
+                                                <i class="fas fa-image me-1"></i> Visualizar Portada
+                                            </button>
+                                            <a href="https://drive.google.com/file/d/1PV2xdFuMSHxD2i6F0mOBDL0wlT8HqhKt/view"
+                                               class="btn btn-primary btn-sm"
+                                               target="_blank"
+                                               rel="noopener noreferrer">
+                                                <i class="fas fa-file-pdf me-1"></i> Vista previa PDF
+                                            </a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Tesis 8 -->
+                        <div class="card mb-3 shadow-sm tesis-card">
+                            <div class="row g-0">
+                                <div class="col-12 col-md-3 col-lg-2 text-center tesis-card-img-container">
+                                    <img src="uploads/portadas/Linea_TICs/uriel-damian.webp" class="img-fluid" alt="Portada de Tesis"
+                                         onerror="this.onerror=null; this.src='https://via.placeholder.com/140x190/0c3c78/FFFFFF?text=Tesis+TIC';">
+                                </div>
+                                <div class="col-12 col-md-9 col-lg-10">
+                                    <div class="card-body">
+                                        <h5 class="card-title fw-bold">Software web para el monitoreo de desplazamientos del deslizamiento activo en la zona norponiente de Chilpancingo, Gro; a través del análisis de ortofotos</h5>
+                                        <p class="card-text mb-1"><b>Autor:</b> Uriel Damian Montiel</p>
+                                        <p class="card-text mb-1"><b>Director:</b> Gustavo Adolfo Alonso Silverio</p>
+                                        <p class="card-text mb-1"><b>Línea de investigación:</b> TICs</p>
+                                        <p class="card-text mb-1"><b>Estado:</b> Físico</p>
+                                        <p class="card-text mb-1"><b>Año de registro:</b> 2025</p>
+                                        <div class="mt-3 d-flex flex-column flex-md-row justify-content-start justify-content-md-between gap-2">
+                                            <button class="btn btn-danger btn-sm ver-portada-btn"
+                                                    data-bs-toggle="modal"
+                                                    data-bs-target="#modalPortada"
+                                                    data-imagen-popup="uploads/portadas/Linea_TICs/uriel-damian.webp"
+                                                    data-titulo="Software web para el monitoreo de desplazamientos del deslizamiento activo en la zona norponiente de Chilpancingo, Gro; a través del análisis de ortofotos">
+                                                <i class="fas fa-image me-1"></i> Visualizar Portada
+                                            </button>
+                                            <button class="btn btn-secondary btn-sm" disabled>
+                                                <i class="fas fa-ban me-1"></i> No disponible en PDF
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Tesis 9 -->
+                        <div class="card mb-3 shadow-sm tesis-card">
+                            <div class="row g-0">
+                                <div class="col-12 col-md-3 col-lg-2 text-center tesis-card-img-container">
+                                    <img src="uploads/portadas/Linea_TICs/Gabriel-Alejandro.webp" class="img-fluid" alt="Portada de Tesis"
+                                         onerror="this.onerror=null; this.src='https://via.placeholder.com/140x190/0c3c78/FFFFFF?text=Tesis+TIC';">
+                                </div>
+                                <div class="col-12 col-md-9 col-lg-10">
+                                    <div class="card-body">
+                                        <h5 class="card-title fw-bold">App móvil para la traducción de señas de la Lengua de Señas Mexicana al español empleando visión computacional y deep learning</h5>
+                                        <p class="card-text mb-1"><b>Autor:</b> Gabriel Alejandro Salgado Martinez</p>
+                                        <p class="card-text mb-1"><b>Director:</b> René Edmundo Cuevas Valencia</p>
+                                        <p class="card-text mb-1"><b>Línea de investigación:</b> TICs</p>
+                                        <p class="card-text mb-1"><b>Estado:</b> Digital y Físico</p>
+                                        <p class="card-text mb-1"><b>Año de registro:</b> 2024</p>
+                                        <div class="mt-3 d-flex flex-column flex-md-row justify-content-start justify-content-md-between gap-2">
+                                            <button class="btn btn-danger btn-sm ver-portada-btn"
+                                                    data-bs-toggle="modal"
+                                                    data-bs-target="#modalPortada"
+                                                    data-imagen-popup="assets/img/popups/linea_TICs/gabriel-alejandro-salgado-martinez.png"
+                                                    data-titulo="App móvil para la traducción de señas de la Lengua de Señas Mexicana al español empleando visión computacional y deep learning">
+                                                <i class="fas fa-image me-1"></i> Visualizar Portada
+                                            </button>
+                                            <button class="btn btn-secondary btn-sm" disabled>
+                                                <i class="fas fa-ban me-1"></i> No disponible en PDF
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+
+            <!-- Columna Lateral: Filtros Rápidos y Líneas -->
+            <div class="col-12 col-xl-3 mb-4 order-xl-2 order-1">
+                <div class="card shadow-sm sidebar-card p-3 mb-3">
+                    <h6 class="border-bottom pb-2 mb-3"><i class="fas fa-filter me-2"></i>Filtrar por Año</h6>
+                    <div class="d-grid gap-2">
+                        <button class="btn btn-outline-primary btn-sm filter-year active" data-year="all">Todos los años</button>
+                        <button class="btn btn-outline-primary btn-sm filter-year" data-year="2025">2025</button>
+                        <button class="btn btn-outline-primary btn-sm filter-year" data-year="2024">2024</button>
+                    </div>
+                </div>
+
+                <div class="card shadow-sm sidebar-card p-3">
+                    <h6 class="border-bottom pb-2 mb-3"><i class="fas fa-layer-group me-2"></i>Otras Líneas (LIES)</h6>
+                    <div class="list-group list-group-flush">
+                        <a href="Construcción.html" class="list-group-item list-group-item-action">CSR</a>
+                        <a href="Geomatica.html" class="list-group-item list-group-item-action">Geomática</a>
+                        <a href="TICS.html" class="list-group-item list-group-item-action active">TICs</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- MODAL PARA VISUALIZAR PORTADA -->
+    <div class="modal fade" id="modalPortada" tabindex="-1" aria-labelledby="modalPortadaLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered modal-lg">
+            <div class="modal-content">
+                <div class="modal-header bg-primary text-white">
+                    <h5 class="modal-title fs-6" id="modalPortadaLabel">Portada de Tesis</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Cerrar"></button>
+                </div>
+                <div class="modal-body text-center bg-light p-4">
+                    <img id="imagen-modal-portada" src="" alt="Vista previa de portada" class="img-fluid rounded shadow" style="max-height: 70vh;"
+                         onerror="this.onerror=null; this.src='https://via.placeholder.com/450x600/0c3c78/FFFFFF?text=Portada+no+disponible+localmente';">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="miidt-footer">
+        <div class="miidt-footer-content">
+            <div class="footer-contact">
+                <h6>Contacto</h6>
+                <p>Coordinación de la Maestría en Ingeniería para la Innovación y Desarrollo Tecnológico</p>
+                <p>Av. Lázaro Cárdenas S/N, Ciudad Universitaria, Chilpancingo, Gro., CP: 39090.</p>
+                <p><i class="bi bi-telephone"></i> (747) 4719310 ext. 4153</p>
+                <p>
+                    <i class="bi bi-envelope"></i>
+                    <a href="mailto:miidt@uagro.mx" class="text-white text-decoration-none">miidt@uagro.mx</a>
+                </p>
+            </div>
+            <div class="footer-links">
+                <div class="footer-follow">
+                    <h6>Síguenos</h6>
+                    <a href="https://www.facebook.com/people/Maestr%C3%ADa-en-Ingenier%C3%ADa-para-la-Innovaci%C3%B3n-y-Desarrollo-Tecnol%C3%B3gico-MIIDT/100083229883955/" target="_blank"><i class="bi bi-facebook"></i></a>
+                </div>
+                <div class="footer-other-pages mt-3">
+                    <p class="mb-1">Visita nuestras otras páginas:</p>
+                    <p class="fw-bold"><a href="https://www.miidt.uagro.mx/index.php" target="_blank">MIIDT</a></p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- SCRIPTS JS -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+
+            // --- 1. MODAL DE VISUALIZACIÓN DE PORTADA ---
+            const modalPortada = document.getElementById('modalPortada');
+            if (modalPortada) {
+                modalPortada.addEventListener('show.bs.modal', function(event) {
+                    const button = event.relatedTarget;
+                    const imagenSrc = button.getAttribute('data-imagen-popup');
+                    const tituloTesis = button.getAttribute('data-titulo');
+
+                    document.getElementById('modalPortadaLabel').textContent = tituloTesis;
+                    document.getElementById('imagen-modal-portada').src = imagenSrc;
+                });
+            }
+
+            // --- 2. BUSCADOR EN TIEMPO REAL ---
+            const inputBusqueda = document.getElementById('input-busqueda');
+            const tarjetasTesis = document.querySelectorAll('.tesis-card');
+            const contadorTesis = document.getElementById('contador-tesis');
+
+            function filtrarTesis() {
+                const texto = inputBusqueda.value.toLowerCase().trim();
+                const btnActivo = document.querySelector('.filter-year.active');
+                const anioSeleccionado = btnActivo ? btnActivo.getAttribute('data-year') : 'all';
+                let visibles = 0;
+
+                tarjetasTesis.forEach(card => {
+                    const contenido = card.textContent.toLowerCase();
+                    const coincideTexto = contenido.includes(texto);
+                    const coincideAnio = (anioSeleccionado === 'all') || contenido.includes(anioSeleccionado);
+
+                    if (coincideTexto && coincideAnio) {
+                        card.style.display = '';
+                        visibles++;
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+
+                if (contadorTesis) {
+                    contadorTesis.textContent = visibles + (visibles === 1 ? ' Tesis mostrada' : ' Tesis mostradas');
+                }
+            }
+
+            if (inputBusqueda) {
+                inputBusqueda.addEventListener('input', filtrarTesis);
+            }
+
+            // --- 3. FILTRO POR AÑO EN BARRA LATERAL ---
+            const botonesAnio = document.querySelectorAll('.filter-year');
+            botonesAnio.forEach(btn => {
+                btn.addEventListener('click', function() {
+                    botonesAnio.forEach(b => b.classList.remove('active'));
+                    this.classList.add('active');
+                    filtrarTesis();
+                });
+            });
+
+            // --- 4. DESPLEGABLE NAVBAR AL PASAR EL MOUSE ---
+            const dropdown = document.querySelector('.nav-item.dropdown');
+            if (dropdown) {
+                dropdown.addEventListener('mouseenter', function() {
+                    if (window.innerWidth > 991) {
+                        const menu = this.querySelector('.dropdown-menu');
+                        const toggle = this.querySelector('.dropdown-toggle');
+                        menu.classList.add('show');
+                        toggle.setAttribute('aria-expanded', 'true');
+                    }
+                });
+                dropdown.addEventListener('mouseleave', function() {
+                    if (window.innerWidth > 991) {
+                        const menu = this.querySelector('.dropdown-menu');
+                        const toggle = this.querySelector('.dropdown-toggle');
+                        menu.classList.remove('show');
+                        toggle.setAttribute('aria-expanded', 'false');
+                    }
+                });
+            }
+          
+            // --- 5. REGISTRO DEL SERVICE WORKER ---
+           window.addEventListener('load', () => {
+             if ('serviceWorker' in navigator) {
+            navigator.serviceWorker.register('./sw.js')
+            .then(registro => {
+                console.log('Service Worker listo en segundo plano:', registro.scope);
+            })
+            .catch(error => {
+                console.error('Error al registrar Service Worker:', error);
+            });
+          }
+         });
+
+        });
+    </script>
+
+ 
+
+</body>
+</html>

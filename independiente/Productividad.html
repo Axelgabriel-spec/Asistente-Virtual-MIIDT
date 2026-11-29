@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Productividad Académica - MIIDT UAGro</title>
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- FontAwesome Icons CDN -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <style>
+    :root {
+      --uagro-blue: #0c3c78;
+      --uagro-blue-dark: #082952;
+      --uagro-gold: #d4af37;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    /* Clases institucionales personalizadas para Tailwind y respaldo offline */
+    .bg-uagro-blue {
+      background-color: var(--uagro-blue) !important;
+      border-bottom: 4px solid var(--uagro-gold);
+    }
+
+    .text-uagro-blue {
+      color: var(--uagro-blue) !important;
+    }
+
+    /* Estilos del visor modal independiente */
+    .modal-pdf-overlay {
+      position: fixed;
+      inset: 0;
+      background-color: rgba(15, 23, 42, 0.65);
+      backdrop-filter: blur(3px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 9999;
+    }
+
+    .modal-pdf-box {
+      background-color: #ffffff;
+      width: 100%;
+      max-width: 980px;
+      height: 85vh;
+      border-radius: 16px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+      border: 1px solid #e2e8f0;
+    }
+
+    .modal-pdf-header {
+      background-color: #b91c1c;
+      color: #ffffff;
+      padding: 14px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .modal-pdf-header h3 {
+      margin: 0;
+      font-size: 0.98rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-cerrar-modal {
+      background: transparent;
+      border: none;
+      color: #ffffff;
+      font-size: 1.5rem;
+      cursor: pointer;
+      line-height: 1;
+      padding: 2px 6px;
+      border-radius: 6px;
+      transition: background-color 0.2s ease;
+    }
+
+    .btn-cerrar-modal:hover {
+      background-color: rgba(255, 255, 255, 0.15);
+    }
+
+    .modal-pdf-frame {
+      flex: 1;
+      width: 100%;
+      border: none;
+      background-color: #f1f5f9;
+    }
+  </style>
+</head>
+<body class="bg-slate-50 font-sans min-h-screen text-slate-800 p-4 sm:p-8">
+
+  <!-- CONTENEDOR PRINCIPAL -->
+  <div class="max-w-5xl mx-auto bg-white rounded-2xl shadow-xl border border-slate-200 overflow-hidden">
+    
+    <!-- ENCABEZADO DE LA PÁGINA -->
+    <div class="bg-uagro-blue text-white p-6 sm:p-8 shadow-md flex flex-col sm:flex-row items-center justify-between gap-4">
+      <div class="flex items-center gap-4">
+        <div class="w-14 h-14 bg-white/10 rounded-2xl flex items-center justify-center text-3xl shadow-inner border border-white/20">
+          <i class="fa-solid fa-chart-line"></i>
+        </div>
+        <div>
+          <h1 class="text-xl sm:text-2xl font-bold tracking-wide">Productividad Académica del Posgrado</h1>
+          <p class="text-xs sm:text-sm text-blue-100/90 mt-0.5">Maestría en Ingeniería para la Innovación y Desarrollo Tecnológico (MIIDT)</p>
+        </div>
+      </div>
+      <span class="px-3.5 py-1.5 bg-blue-500/20 text-blue-100 text-xs font-semibold rounded-full border border-blue-400/30">
+        UAGro Institucional
+      </span>
+    </div>
+
+    <!-- CONTENIDO PRINCIPAL / SECCIONES DE PRODUCTIVIDAD -->
+    <div class="p-6 sm:p-8 space-y-6">
+      <p class="text-xs sm:text-sm text-slate-600 leading-relaxed border-b border-slate-100 pb-4">
+        Consulta los logros, investigaciones, proyectos financiados y participaciones en congresos internacionales que respaldan la excelencia académica de nuestros docentes y alumnos.
+      </p>
+
+      <!-- GRID DE TARJETAS DE PRODUCTIVIDAD -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+        <!-- TARJETA 1: PROYECTO FOMIX -->
+        <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm hover:shadow-md transition-all flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 bg-amber-50 text-amber-700 text-[11px] font-bold rounded-lg border border-amber-200">
+                <i class="fa-solid fa-flask"></i> Investigación Financiada
+              </span>
+              <span class="text-xs text-slate-400 font-medium">FOMIX</span>
+            </div>
+            <h3 class="font-bold text-slate-800 text-base mb-2">Proyecto FOMIX</h3>
+            <p class="text-xs text-slate-500 mb-4 leading-relaxed">
+              Fondo Mixto de Fomento a la Investigación Científica y Tecnológica. Desarrollo de proyectos orientados a la solución de problemas regionales y desarrollo tecnológico.
+            </p>
+          </div>
+          
+          <!-- MODAL EN VEZ DE DESCARGA DIRECTA -->
+          <div class="pt-3 border-t border-slate-100 mt-2">
+            <div class="flex items-center justify-between bg-slate-50 p-2.5 rounded-xl border border-slate-200/80">
+              <div class="flex items-center gap-2 overflow-hidden">
+                <i class="fa-solid fa-file-pdf text-red-600 text-lg"></i>
+                <span class="text-xs font-medium text-slate-700 truncate" title="1 Productividad-academcia-del-Proyecto-Fomix.pdf">1 Productividad-academcia-del-Proyecto-Fomix.pdf</span>
+              </div>
+              <button onclick="verPdfEnModal('pdf/1 Productividad-academcia-del-Proyecto-Fomix.pdf', 'Proyecto FOMIX (PDF)')" class="px-3 py-1.5 bg-red-600 hover:bg-red-700 text-white font-semibold text-xs rounded-lg transition-colors flex items-center gap-1.5 shadow-sm cursor-pointer">
+                <i class="fa-solid fa-eye"></i> Ver PDF
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- TARJETA 2: SEGUNDO CONGRESO INTERNACIONAL -->
+        <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm hover:shadow-md transition-all flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 bg-purple-50 text-purple-700 text-[11px] font-bold rounded-lg border border-purple-200">
+                <i class="fa-solid fa-earth-americas"></i> Congreso Internacional
+              </span>
+              <span class="text-xs text-slate-400 font-medium">Ponencias</span>
+            </div>
+            <h3 class="font-bold text-slate-800 text-base mb-2">Segundo Congreso Internacional</h3>
+            <p class="text-xs text-slate-500 mb-4 leading-relaxed">
+              Presentación de artículos científicos, ponencias magistrales y memorias de investigación por docentes y alumnos del programa de posgrado.
+            </p>
+          </div>
+
+          <!-- MODAL EN VEZ DE DESCARGA DIRECTA -->
+          <div class="pt-3 border-t border-slate-100 mt-2">
+            <div class="flex items-center justify-between bg-slate-50 p-2.5 rounded-xl border border-slate-200/80">
+              <div class="flex items-center gap-2 overflow-hidden">
+                <i class="fa-solid fa-file-pdf text-red-600 text-lg"></i>
+                <span class="text-xs font-medium text-slate-700 truncate" title="Memoria_II_Congreso_Internacional.pdf">Memoria_II_Congreso.pdf</span>
+              </div>
+              <button onclick="verPdfEnModal('pdf/2do-congreso-internacional.pdf', 'Segundo Congreso Internacional (PDF)')" class="px-3 py-1.5 bg-red-600 hover:bg-red-700 text-white font-semibold text-xs rounded-lg transition-colors flex items-center gap-1.5 shadow-sm cursor-pointer">
+                <i class="fa-solid fa-eye"></i> Ver PDF
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- TARJETA 3: JORNADAS MIIDT 2023 -->
+        <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm hover:shadow-md transition-all flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 bg-blue-50 text-uagro-blue text-[11px] font-bold rounded-lg border border-blue-200">
+                <i class="fa-solid fa-graduation-cap"></i> Evento Académico
+              </span>
+              <span class="text-xs text-slate-400 font-medium">2023</span>
+            </div>
+            <h3 class="font-bold text-slate-800 text-base mb-2">Jornadas MIIDT 2023</h3>
+            <p class="text-xs text-slate-500 mb-4 leading-relaxed">
+              Encuentro anual de difusión científica y tecnológica, avances de tesis de maestría y evaluación de prototipos por el núcleo académico básico.
+            </p>
+          </div>
+
+          <!-- MODAL EN VEZ DE DESCARGA DIRECTA -->
+          <div class="pt-3 border-t border-slate-100 mt-2">
+            <div class="flex items-center justify-between bg-slate-50 p-2.5 rounded-xl border border-slate-200/80">
+              <div class="flex items-center gap-2 overflow-hidden">
+                <i class="fa-solid fa-file-pdf text-red-600 text-lg"></i>
+                <span class="text-xs font-medium text-slate-700 truncate" title="Informe_Jornadas_MIIDT_2023.pdf">Jornadas_MIIDT_2023.pdf</span>
+              </div>
+              <button onclick="verPdfEnModal('pdf/3-Jornadas-cientificas-tecnologicas.pdf', 'Jornadas MIIDT 2023 (PDF)')" class="px-3 py-1.5 bg-red-600 hover:bg-red-700 text-white font-semibold text-xs rounded-lg transition-colors flex items-center gap-1.5 shadow-sm cursor-pointer">
+                <i class="fa-solid fa-eye"></i> Ver PDF
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- TARJETA 4: III CONGRESO UAGRO -->
+        <div class="bg-white border border-slate-200 rounded-2xl p-5 shadow-sm hover:shadow-md transition-all flex flex-col justify-between">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 bg-emerald-50 text-emerald-700 text-[11px] font-bold rounded-lg border border-emerald-200">
+                <i class="fa-solid fa-building-columns"></i> Congreso Institucional
+              </span>
+              <span class="text-xs text-slate-400 font-medium">UAGro</span>
+            </div>
+            <h3 class="font-bold text-slate-800 text-base mb-2">III Congreso UAGro</h3>
+            <p class="text-xs text-slate-500 mb-4 leading-relaxed">
+              Participación institucional en el III Congreso de Investigación e Innovación Tecnológica de la Universidad Autónoma de Guerrero.
+            </p>
+          </div>
+
+          <!-- MODAL EN VEZ DE DESCARGA DIRECTA -->
+          <div class="pt-3 border-t border-slate-100 mt-2">
+            <div class="flex items-center justify-between bg-slate-50 p-2.5 rounded-xl border border-slate-200/80">
+              <div class="flex items-center gap-2 overflow-hidden">
+                <i class="fa-solid fa-file-pdf text-red-600 text-lg"></i>
+                <span class="text-xs font-medium text-slate-700 truncate" title="Programa_III_Congreso_UAGro.pdf">III_Congreso_UAGro.pdf</span>
+              </div>
+              <button onclick="verPdfEnModal('pdf/4-Participacion-el-III-Congreso.pdf', 'III Congreso UAGro (PDF)')" class="px-3 py-1.5 bg-red-600 hover:bg-red-700 text-white font-semibold text-xs rounded-lg transition-colors flex items-center gap-1.5 shadow-sm cursor-pointer">
+                <i class="fa-solid fa-eye"></i> Ver PDF
+              </button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- PIE DE PÁGINA -->
+    <div class="bg-slate-100 p-4 border-t border-slate-200 text-center text-xs text-slate-500">
+      <p>© Universidad Autónoma de Guerrero - Maestría en Ingeniería para la Innovación y Desarrollo Tecnológico</p>
+    </div>
+
+  </div>
+
+  <!-- Visor Modal de respaldo cuando se abre fuera del asistente -->
+  <div id="modalProductividadPdf" class="modal-pdf-overlay" onclick="if(event.target === this) cerrarModalProductividad()">
+    <div class="modal-pdf-box">
+      <div class="modal-pdf-header">
+        <h3><i class="fa-solid fa-file-pdf"></i> <span id="tituloProductividadPdf">Documento PDF</span></h3>
+        <button class="btn-cerrar-modal" onclick="cerrarModalProductividad()" aria-label="Cerrar">&times;</button>
+      </div>
+      <iframe id="iframeProductividadPdf" class="modal-pdf-frame" src="" title="Visor PDF"></iframe>
+    </div>
+  </div>
+
+  <!-- JAVASCRIPT DE LA PÁGINA DE PRODUCTIVIDAD ACADÉMICA -->
+  <script>
+    function verPdfEnModal(pdfUrl, titulo) {
+      // Si se abre dentro del modal del asistente principal, utiliza su visor global
+      if (window.parent && window.parent !== window && typeof window.parent.openPdfModal === 'function') {
+        window.parent.openPdfModal(pdfUrl, titulo);
+        return;
+      }
+
+      // Ajustar ruta relativa si el HTML está dentro de la subcarpeta /independiente/
+      const enSubcarpeta = window.location.pathname.includes('/independiente/');
+      const rutaFinal = (enSubcarpeta && !pdfUrl.startsWith('../') && !pdfUrl.startsWith('http'))
+        ? '../' + pdfUrl
+        : pdfUrl;
+
+      const modal = document.getElementById('modalProductividadPdf');
+      const iframe = document.getElementById('iframeProductividadPdf');
+      const tituloEl = document.getElementById('tituloProductividadPdf');
+
+      if (modal && iframe && tituloEl) {
+        tituloEl.textContent = titulo;
+        iframe.src = rutaFinal;
+        modal.style.display = 'flex';
+      } else {
+        window.open(rutaFinal, '_blank');
+      }
+    }
+
+    function cerrarModalProductividad() {
+      const modal = document.getElementById('modalProductividadPdf');
+      const iframe = document.getElementById('iframeProductividadPdf');
+      if (modal) modal.style.display = 'none';
+      if (iframe) iframe.src = '';
+    }
+
+    // Registro del Service Worker para funcionamiento offline
+    window.addEventListener('load', () => {
+      if ('serviceWorker' in navigator) {
+        navigator.serviceWorker.register('../sw.js')
+          .catch(error => console.error('Error al registrar Service Worker:', error));
+      }
+    });
+  </script>
+
+  
+
+</body>
+</html>

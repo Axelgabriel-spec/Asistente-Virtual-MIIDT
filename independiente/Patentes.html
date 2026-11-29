@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Modelos de Utilidad y Patentes - MIIDT</title>
+  
+
+  <style>
+    :root {
+      --uagro-blue: #0c3c78;
+      --uagro-blue-dark: #082952;
+      --uagro-gold: #d4af37;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #f8fafc;
+      color: #334155;
+      margin: 0;
+      padding: 20px;
+    }
+
+    .container-patentes {
+      max-width: 1180px;
+      margin: 15px auto;
+      background-color: #ffffff;
+      border-radius: 14px;
+      box-shadow: 0 4px 18px rgba(12, 60, 120, 0.08);
+      border: 1px solid #e2e8f0;
+      overflow: hidden;
+    }
+
+    /* Buscador superior */
+    .barra-filtro-patentes {
+      padding: 16px 20px;
+      background-color: #f1f5f9;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    .input-filtro-patentes {
+      width: 100%;
+      padding: 11px 15px;
+      border: 1px solid #cbd5e1;
+      border-radius: 9px;
+      font-size: 0.92rem;
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .input-filtro-patentes:focus {
+      border-color: var(--uagro-blue);
+      box-shadow: 0 0 0 3px rgba(12, 60, 120, 0.12);
+    }
+
+    .tabla-responsive {
+      width: 100%;
+      overflow-x: auto;
+    }
+
+    .tabla-patentes {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+      min-width: 850px;
+    }
+
+    .tabla-patentes thead {
+      background-color: var(--uagro-blue);
+      color: #ffffff;
+      border-bottom: 3px solid var(--uagro-gold);
+    }
+
+    .tabla-patentes th {
+      padding: 15px 14px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      letter-spacing: 0.3px;
+    }
+
+    .tabla-patentes td {
+      padding: 14px;
+      font-size: 0.88rem;
+      border-bottom: 1px solid #e2e8f0;
+      vertical-align: middle;
+      line-height: 1.45;
+    }
+
+    .tabla-patentes tbody tr {
+      transition: background-color 0.2s ease;
+    }
+
+    .tabla-patentes tbody tr:nth-child(even) {
+      background-color: #f8fafc;
+    }
+
+    .tabla-patentes tbody tr:hover {
+      background-color: #eff6ff;
+    }
+
+    .tabla-patentes tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    code {
+      background-color: #e2e8f0;
+      color: var(--uagro-blue-dark);
+      padding: 3px 7px;
+      border-radius: 5px;
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+
+    .text-center {
+      text-align: center;
+    }
+
+    /* Etiquetas de Estado */
+    .badge {
+      display: inline-block;
+      padding: 5px 10px;
+      border-radius: 20px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .badge-autorizada {
+      background-color: #dcfce7;
+      color: #166534;
+      border: 1px solid #86efac;
+    }
+
+    .badge-proceso {
+      background-color: #fef3c7;
+      color: #92400e;
+      border: 1px solid #fcd34d;
+    }
+
+    /* Botones de Patente */
+    .btn-patente {
+      background-color: var(--uagro-blue);
+      color: #ffffff;
+      text-decoration: none;
+      padding: 6px 12px;
+      border-radius: 7px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      white-space: nowrap;
+      transition: background-color 0.2s ease, transform 0.15s ease;
+    }
+
+    .btn-patente:hover {
+      background-color: var(--uagro-blue-dark);
+      transform: translateY(-1px);
+    }
+
+    .btn-disabled {
+      background-color: #cbd5e1;
+      color: #64748b;
+      cursor: not-allowed;
+      pointer-events: none;
+    }
+
+    .sin-resultados-patentes {
+      text-align: center;
+      padding: 20px;
+      color: #64748b;
+      font-weight: 600;
+      display: none;
+    }
+
+    @media (max-width: 768px) {
+      body {
+        padding: 10px;
+      }
+      .tabla-patentes th,
+      .tabla-patentes td {
+        padding: 11px 10px;
+        font-size: 0.83rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container-patentes">
+
+    <!-- Buscador en tiempo real -->
+    <div class="barra-filtro-patentes">
+      <input type="text" id="filtroPatentes" class="input-filtro-patentes" placeholder="Buscar por tipo, registro, nombre de patente, participante o estado...">
+    </div>
+
+    <div class="tabla-responsive">
+      <table class="tabla-patentes">
+        <thead>
+          <tr>
+            <th style="width: 12%;">Tipo</th>
+            <th style="width: 14%;">N° Registro</th>
+            <th style="width: 28%;">Nombre</th>
+            <th style="width: 22%;">Participantes</th>
+            <th style="width: 9%;" class="text-center">Presentación</th>
+            <th style="width: 9%;" class="text-center">Expedición</th>
+            <th style="width: 10%;" class="text-center">Estado</th>
+            <th style="width: 6%;" class="text-center">Patente</th>
+          </tr>
+        </thead>
+        <tbody id="tablaPatentesBody">
+          <!-- Registro 1 -->
+          <tr>
+            <td><strong>Modelo de utilidad</strong></td>
+            <td><code>01/07/2019</code></td>
+            <td>Estructura de refuerzo exterior formada por placas de acero para muros de mampostería.</td>
+            <td>Sulpicio Sánchez Tizapa</td>
+            <td class="text-center">01/07/2019</td>
+            <td class="text-center">15/11/2022</td>
+            <td class="text-center"><span class="badge badge-autorizada">Autorizada</span></td>
+            <td class="text-center">
+              <span class="btn-patente btn-disabled">Ver</span>
+            </td>
+          </tr>
+
+          <!-- Registro 2 -->
+          <tr>
+            <td><strong>Patente</strong></td>
+            <td><code>27/02/2019</code></td>
+            <td>Sistema no invasivo para el monitoreo de la concentración de glucosa en sangre.</td>
+            <td>Antonio Alarcón Paredes, Gustavo Adolfo Alonso Silverio, Iris Paola Guzmán Guzmán</td>
+            <td class="text-center">27/02/2019</td>
+            <td class="text-center">—</td>
+            <td class="text-center"><span class="badge badge-proceso">En proceso</span></td>
+            <td class="text-center">
+              <a href="https://patents.google.com/patent/MX2019002505A/es?q=(Sistema+no+invasivo+para+el+monitoreo+de+la+concentraci%C3%B3n+de+glucosa+en+sangre.+Alonso)&inventor=Silverio%2c&oq=Sistema+no+invasivo+para+el+monitoreo+de+la+concentraci%C3%B3n+de+glucosa+en+sangre.+Alonso+Silverio%2c&peid=642e5bc9eb6b0%3A3d%3A4578aa73" target="_blank" rel="noopener noreferrer" class="btn-patente">
+                🔗 Ver
+              </a>
+            </td>
+          </tr>
+
+          <!-- Registro 3 -->
+          <tr>
+            <td><strong>Patente</strong></td>
+            <td><code>27/05/2019</code></td>
+            <td>Dispositivo para el entrenamiento y evaluación de habilidades laparoscópicas.</td>
+            <td>Antonio Alarcón Paredes, Gustavo Adolfo Alonso Silverio, René Edmundo Cuevas Valencia</td>
+            <td class="text-center">27/05/2019</td>
+            <td class="text-center">—</td>
+            <td class="text-center"><span class="badge badge-proceso">En proceso</span></td>
+            <td class="text-center">
+              <a href="https://patents.google.com/patent/MX2019007524A/en?inventor=Adolfo+Alonso+Silverio+Gustavo" target="_blank" rel="noopener noreferrer" class="btn-patente">
+                🔗 Ver
+              </a>
+            </td>
+          </tr>
+
+          <!-- Registro 4 -->
+          <tr>
+            <td><strong>Patente</strong></td>
+            <td><code>17/06/2019</code></td>
+            <td>Dispositivo receptor y transmisor de información de objetos interactivos que trabaja con un método para aplicar procesos de enseñanza-aprendizaje con actividades didácticas.</td>
+            <td>Antonio Alarcón Paredes, Carlos Alberto Vizcaíno García, Gustavo Adolfo Alonso Silverio, René Edmundo Cuevas Valencia</td>
+            <td class="text-center">17/06/2019</td>
+            <td class="text-center">—</td>
+            <td class="text-center"><span class="badge badge-proceso">En proceso</span></td>
+            <td class="text-center">
+              <a href="https://patents.google.com/patent/MX2019008515A/en?inventor=Adolfo+Alonso+Silverio+Gustavo" target="_blank" rel="noopener noreferrer" class="btn-patente">
+                🔗 Ver
+              </a>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div id="mensajeVacioPatentes" class="sin-resultados-patentes">
+      No se encontraron registros que coincidan con tu búsqueda.
+    </div>
+  </div>
+
+  <!-- JAVASCRIPT DE LA PÁGINA DE PATENTES -->
+  <script>
+    // Filtro en tiempo real de la tabla
+    document.addEventListener('DOMContentLoaded', function() {
+      const inputFiltro = document.getElementById('filtroPatentes');
+      const filas = document.querySelectorAll('#tablaPatentesBody tr');
+      const mensajeVacio = document.getElementById('mensajeVacioPatentes');
+
+      if (inputFiltro) {
+        inputFiltro.addEventListener('input', function() {
+          const texto = this.value.toLowerCase().trim();
+          let visibles = 0;
+
+          filas.forEach(fila => {
+            const coincide = fila.textContent.toLowerCase().includes(texto);
+            fila.style.display = coincide ? '' : 'none';
+            if (coincide) visibles++;
+          });
+
+          if (mensajeVacio) {
+            mensajeVacio.style.display = visibles === 0 ? 'block' : 'none';
+          }
+        });
+      }
+    });
+
+    // Aviso preventivo al hacer clic en enlaces externos sin conexión
+    document.addEventListener('click', function(e) {
+      const enlace = e.target.closest('a.btn-patente');
+      if (enlace && !navigator.onLine) {
+        e.preventDefault();
+        alert('No tienes conexión a internet en este momento. Conéctate a una red para consultar la patente en Google Patents.');
+      }
+    });
+
+    // Registro del Service Worker para funcionamiento offline
+    window.addEventListener('load', () => {
+      if ('serviceWorker' in navigator) {
+        navigator.serviceWorker.register('../sw.js')
+          .catch(error => console.error('Error al registrar Service Worker:', error));
+      }
+    });
+  </script>
+  
+</body>
+</html>

@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Galería de Eventos - MIIDT</title>
+  
+
+  <style>
+    :root {
+      --uagro-blue: #0c3c78;
+      --uagro-blue-dark: #082952;
+      --uagro-gold: #d4af37;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #f8fafc;
+      color: #334155;
+      margin: 0;
+      padding: 20px;
+    }
+
+    .container-galeria {
+      max-width: 1000px;
+      margin: 15px auto;
+      background-color: #ffffff;
+      border-radius: 16px;
+      box-shadow: 0 4px 20px rgba(12, 60, 120, 0.08);
+      border: 1px solid #e2e8f0;
+      overflow: hidden;
+    }
+
+    /* Encabezado Institucional */
+    .galeria-header {
+      background: linear-gradient(135deg, var(--uagro-blue) 0%, var(--uagro-blue-dark) 100%);
+      color: #ffffff;
+      padding: 28px 25px;
+      text-align: center;
+      border-bottom: 4px solid var(--uagro-gold);
+    }
+
+    .galeria-header h3 {
+      margin: 0 0 10px 0;
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--uagro-gold);
+      letter-spacing: 0.5px;
+    }
+
+    .galeria-header p {
+      margin: 0 auto;
+      max-width: 800px;
+      font-size: 0.95rem;
+      line-height: 1.6;
+      color: #f1f5f9;
+    }
+
+    /* Contenedor del Carrusel */
+    .carrusel-container {
+      position: relative;
+      width: 100%;
+      background-color: #0f172a;
+      overflow: hidden;
+    }
+
+    .carrusel-slides {
+      position: relative;
+      width: 100%;
+    }
+
+    .slide {
+      display: none;
+      position: relative;
+      width: 100%;
+      animation: fadeSlide 0.5s ease-in-out;
+    }
+
+    .slide.active {
+      display: block;
+    }
+
+    @keyframes fadeSlide {
+      from { opacity: 0.4; }
+      to { opacity: 1; }
+    }
+
+    .slide img {
+      width: 100%;
+      max-height: 520px;
+      object-fit: contain;
+      display: block;
+      margin: 0 auto;
+      background-color: #0f172a;
+    }
+
+    .slide-caption {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: linear-gradient(transparent, rgba(8, 41, 82, 0.9));
+      color: #ffffff;
+      padding: 18px 20px 12px 20px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      text-align: center;
+      letter-spacing: 0.3px;
+    }
+
+    /* Botones Anterior / Siguiente */
+    .carrusel-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background-color: rgba(12, 60, 120, 0.8);
+      color: #ffffff;
+      border: 1px solid rgba(212, 175, 55, 0.6);
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      font-size: 1.1rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color 0.2s ease, transform 0.2s ease;
+      z-index: 10;
+    }
+
+    .carrusel-btn:hover {
+      background-color: var(--uagro-gold);
+      color: var(--uagro-blue-dark);
+      transform: translateY(-50%) scale(1.08);
+    }
+
+    .btn-prev {
+      left: 15px;
+    }
+
+    .btn-next {
+      right: 15px;
+    }
+
+    /* Indicadores Puntos */
+    .carrusel-dots {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+      padding: 16px 10px;
+      background-color: #ffffff;
+    }
+
+    .dot {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      background-color: #cbd5e1;
+      cursor: pointer;
+      border: none;
+      padding: 0;
+      transition: background-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .dot.active,
+    .dot:hover {
+      background-color: var(--uagro-blue);
+      transform: scale(1.25);
+    }
+
+    /* Pie Institucional */
+    .galeria-footer {
+      background-color: var(--uagro-blue);
+      color: #ffffff;
+      text-align: center;
+      padding: 14px 20px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      border-top: 2px solid var(--uagro-gold);
+    }
+
+    @media (max-width: 768px) {
+      body {
+        padding: 10px;
+      }
+      .galeria-header {
+        padding: 20px 15px;
+      }
+      .galeria-header h3 {
+        font-size: 1.25rem;
+      }
+      .slide img {
+        max-height: 320px;
+      }
+      .carrusel-btn {
+        width: 36px;
+        height: 36px;
+        font-size: 0.95rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container-galeria">
+    <!-- Encabezado Institucional -->
+    <div class="galeria-header">
+      <h3>Semana de Ingeniería 2026</h3>
+      <p>
+        Participación académica de la Facultad de Ingeniería de la UAGro en la Semana de Ingeniería 2026, 
+        destacando el trabajo, la formación profesional, la investigación y la vinculación de la comunidad universitaria.
+      </p>
+    </div>
+
+    <!-- Carrusel -->
+    <div class="carrusel-container">
+      <div class="carrusel-slides">
+
+        <div class="slide active">
+          <img src="https://drive.google.com/thumbnail?id=1-5B3v6nNikRxqILoGSTeJbpdGCHAdQfO&sz=w1200" alt="Evento MIIDT 1">
+          <div class="slide-caption">Fotografía 1 — Evento MIIDT</div>
+        </div>
+
+        <div class="slide">
+          <img src="https://drive.google.com/thumbnail?id=1g9VhhjdHkujYKvJwbnFxbhok0dm86NMQ&sz=w1200" alt="Evento MIIDT 2">
+          <div class="slide-caption">Fotografía 2 — Evento MIIDT</div>
+        </div>
+
+        <div class="slide">
+          <img src="https://drive.google.com/thumbnail?id=1b5BgnLLvpzs0OrHpMq3oHUCAd14bIRng&sz=w1200" alt="Evento MIIDT 3">
+          <div class="slide-caption">Fotografía 3 — Evento MIIDT</div>
+        </div>
+
+        <div class="slide">
+          <img src="https://drive.google.com/thumbnail?id=1lZVdCLltwO-Tk9BS5w6qzXel_hGp-vBI&sz=w1200" alt="Evento MIIDT 4">
+          <div class="slide-caption">Fotografía 4 — Evento MIIDT</div>
+        </div>
+
+        <div class="slide">
+          <img src="https://drive.google.com/thumbnail?id=1negy7Am8Khfk3iQV-60rrQynSSpo4GYV&sz=w1200" alt="Evento MIIDT 5">
+          <div class="slide-caption">Fotografía 5 — Evento MIIDT</div>
+        </div>
+
+        <div class="slide">
+          <img src="https://drive.google.com/thumbnail?id=1MeMJTLFBkD0-mrXMIPuBtkOTlDEseKUo&sz=w1200" alt="Evento MIIDT 6">
+          <div class="slide-caption">Fotografía 6 — Evento MIIDT</div>
+        </div>
+
+        <div class="slide">
+          <img src="https://drive.google.com/thumbnail?id=1ex_eH5rUc6Q1Ajgc_NNSC9zOc4GNHzGH&sz=w1200" alt="Evento MIIDT 7">
+          <div class="slide-caption">Fotografía 7 — Evento MIIDT</div>
+        </div>
+
+        <div class="slide">
+          <img src="https://drive.google.com/thumbnail?id=19uvFL9uwnh_t3CMaeovcI-nUuthjiNVB&sz=w1200" alt="Evento MIIDT 8">
+          <div class="slide-caption">Fotografía 8 — Evento MIIDT</div>
+        </div>
+
+        <div class="slide">
+          <img src="https://drive.google.com/thumbnail?id=1CE_xN2SR5lJOgL4vYH73NzGLhQzYrOED&sz=w1200" alt="Evento MIIDT 9">
+          <div class="slide-caption">Fotografía 9 — Evento MIIDT</div>
+        </div>
+
+      </div>
+
+      <!-- Botones de Control -->
+      <button class="carrusel-btn btn-prev" onclick="moveSlide(-1)">❮</button>
+      <button class="carrusel-btn btn-next" onclick="moveSlide(1)">❯</button>
+    </div>
+
+    <!-- Indicadores Puntos -->
+    <div class="carrusel-dots" id="dotsContainer"></div>
+
+    <!-- Pie Institucional -->
+    <div class="galeria-footer">
+      Facultad de Ingeniería — Universidad Autónoma de Guerrero (UAGro)
+    </div>
+  </div>
+
+  <!-- JAVASCRIPT DE LA GALERÍA DE EVENTOS -->
+  <script>
+    let currentIndex = 0;
+    const slides = document.querySelectorAll('.carrusel-slides .slide');
+    const dotsContainer = document.getElementById('dotsContainer');
+    let autoSlideInterval;
+
+    // Generar puntos indicadores dinámicamente
+    function initDots() {
+      if (!dotsContainer) return;
+      dotsContainer.innerHTML = '';
+
+      slides.forEach((_, index) => {
+        const dot = document.createElement('button');
+        dot.type = 'button';
+        dot.className = index === 0 ? 'dot active' : 'dot';
+        dot.setAttribute('aria-label', 'Ir a fotografía ' + (index + 1));
+        dot.addEventListener('click', () => {
+          goToSlide(index);
+          resetAutoSlide();
+        });
+        dotsContainer.appendChild(dot);
+      });
+    }
+
+    // Mostrar diapositiva específica
+    function goToSlide(index) {
+      if (!slides.length) return;
+
+      if (index >= slides.length) {
+        currentIndex = 0;
+      } else if (index < 0) {
+        currentIndex = slides.length - 1;
+      } else {
+        currentIndex = index;
+      }
+
+      slides.forEach((slide, i) => {
+        slide.classList.toggle('active', i === currentIndex);
+      });
+
+      const dots = dotsContainer ? dotsContainer.querySelectorAll('.dot') : [];
+      dots.forEach((dot, i) => {
+        dot.classList.toggle('active', i === currentIndex);
+      });
+    }
+
+    // Mover hacia adelante o atrás con los botones
+    function moveSlide(step) {
+      goToSlide(currentIndex + step);
+      resetAutoSlide();
+    }
+
+    // Reproducción automática cada 5 segundos
+    function startAutoSlide() {
+      autoSlideInterval = setInterval(() => {
+        goToSlide(currentIndex + 1);
+      }, 5000);
+    }
+
+    function resetAutoSlide() {
+      clearInterval(autoSlideInterval);
+      startAutoSlide();
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      initDots();
+      startAutoSlide();
+
+      // Pausar reproducción automática al pasar el cursor
+      const carrusel = document.querySelector('.carrusel-container');
+      if (carrusel) {
+        carrusel.addEventListener('mouseenter', () => clearInterval(autoSlideInterval));
+        carrusel.addEventListener('mouseleave', startAutoSlide);
+
+        // Soporte táctil (swipe) para dispositivos móviles
+        let touchStartX = 0;
+        carrusel.addEventListener('touchstart', (e) => {
+          touchStartX = e.changedTouches[0].screenX;
+        }, { passive: true });
+
+        carrusel.addEventListener('touchend', (e) => {
+          const touchEndX = e.changedTouches[0].screenX;
+          if (touchStartX - touchEndX > 40) moveSlide(1);
+          if (touchEndX - touchStartX > 40) moveSlide(-1);
+        }, { passive: true });
+      }
+    });
+
+    // Navegación con flechas del teclado
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowLeft') moveSlide(-1);
+      if (e.key === 'ArrowRight') moveSlide(1);
+    });
+
+    // Registro del Service Worker para funcionamiento offline
+    window.addEventListener('load', () => {
+      if ('serviceWorker' in navigator) {
+        navigator.serviceWorker.register('../sw.js')
+          .catch(error => console.error('Error al registrar Service Worker:', error));
+      }
+    });
+  </script>
+
+
+</body>
+</html>

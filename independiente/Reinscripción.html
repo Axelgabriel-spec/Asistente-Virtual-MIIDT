@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reinscripción y Oferta Académica - UAGro</title>
+  <!-- FontAwesome Icons CDN -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  
+  <style>
+    :root {
+      --uagro-blue: #0c3c78;
+      --uagro-blue-dark: #082952;
+      --uagro-gold: #d4af37;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #f8fafc;
+      color: #334155;
+      margin: 0;
+      padding: 20px;
+    }
+
+    .container-reinscripcion {
+      max-width: 960px;
+      margin: 10px auto;
+      background-color: #ffffff;
+      border-radius: 16px;
+      box-shadow: 0 4px 20px rgba(12, 60, 120, 0.08);
+      border: 1px solid #e2e8f0;
+      overflow: hidden;
+    }
+
+    /* Encabezado Principal */
+    .header-banner {
+      background: linear-gradient(135deg, var(--uagro-blue) 0%, var(--uagro-blue-dark) 100%);
+      color: #ffffff;
+      padding: 30px 25px;
+      text-align: center;
+      border-bottom: 4px solid var(--uagro-gold);
+    }
+
+    .header-banner h1 {
+      margin: 0 0 8px 0;
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--uagro-gold);
+      letter-spacing: 0.4px;
+    }
+
+    .header-banner p {
+      margin: 0;
+      font-size: 0.95rem;
+      color: #f1f5f9;
+    }
+
+    .content-body {
+      padding: 28px 30px 35px 30px;
+    }
+
+    /* Tarjetas Informativas de Fechas */
+    .info-card {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      background-color: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-left: 5px solid var(--uagro-blue);
+      border-radius: 12px;
+      padding: 18px 20px;
+      margin-bottom: 16px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.03);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .info-card:hover {
+      transform: translateX(3px);
+      box-shadow: 0 4px 12px rgba(12, 60, 120, 0.08);
+    }
+
+    .info-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      background-color: #eff6ff;
+      color: var(--uagro-blue);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.35rem;
+      flex-shrink: 0;
+    }
+
+    .info-content h3 {
+      margin: 0 0 6px 0;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--uagro-blue);
+    }
+
+    .info-content p {
+      margin: 3px 0;
+      font-size: 0.92rem;
+      color: #475569;
+    }
+
+    /* Variante Warning (Inicio de clases) */
+    .info-card.warning {
+      border-left-color: var(--uagro-gold);
+      background-color: #fffbeb;
+    }
+
+    .info-card.warning .info-icon {
+      background-color: #fef3c7;
+      color: #b45309;
+    }
+
+    .info-card.warning .info-content h3 {
+      color: #92400e;
+    }
+
+    /* Título de Sección */
+    .section-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--uagro-blue);
+      border-bottom: 2px solid #e2e8f0;
+      padding-bottom: 10px;
+      margin: 30px 0 20px 0;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .section-title i {
+      color: #dc2626;
+    }
+
+    /* Cuadrícula de Semestres */
+    .semestres-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+    }
+
+    .semestre-box {
+      background-color: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-top: 4px solid var(--uagro-blue);
+      border-radius: 14px;
+      padding: 20px;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.04);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .semestre-box h4 {
+      margin: 0 0 6px 0;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--uagro-blue);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid #f1f5f9;
+    }
+
+    .semestre-box h4 i {
+      color: var(--uagro-gold);
+    }
+
+    .btn-pdf {
+      background-color: var(--uagro-blue);
+      color: #ffffff;
+      border: none;
+      padding: 11px 16px;
+      border-radius: 9px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      transition: background-color 0.2s ease, transform 0.15s ease;
+    }
+
+    .btn-pdf:hover {
+      background-color: var(--uagro-blue-dark);
+      transform: translateY(-1px);
+    }
+
+    .btn-pdf:active {
+      transform: translateY(0);
+    }
+
+    /* Visor Modal Independiente */
+    .modal-pdf-overlay {
+      position: fixed;
+      inset: 0;
+      background-color: rgba(15, 23, 42, 0.65);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 9999;
+    }
+
+    .modal-pdf-box {
+      background-color: #ffffff;
+      width: 100%;
+      max-width: 960px;
+      height: 85vh;
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.25);
+    }
+
+    .modal-pdf-header {
+      background-color: var(--uagro-blue);
+      color: #ffffff;
+      padding: 14px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 3px solid var(--uagro-gold);
+    }
+
+    .modal-pdf-header h3 {
+      margin: 0;
+      font-size: 1rem;
+    }
+
+    .btn-cerrar-modal {
+      background: transparent;
+      border: none;
+      color: #ffffff;
+      font-size: 1.4rem;
+      cursor: pointer;
+      line-height: 1;
+    }
+
+    .modal-pdf-frame {
+      flex: 1;
+      width: 100%;
+      border: none;
+    }
+
+    @media (max-width: 600px) {
+      body {
+        padding: 10px;
+      }
+      .header-banner {
+        padding: 22px 16px;
+      }
+      .header-banner h1 {
+        font-size: 1.25rem;
+      }
+      .content-body {
+        padding: 18px 16px 25px 16px;
+      }
+      .info-card {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container-reinscripcion">
+
+    <!-- ENCABEZADO PRINCIPAL -->
+    <div class="header-banner">
+      <h1>Proceso de Reinscripción y Oferta Académica</h1>
+      <p>Universidad Autónoma de Guerrero - MIIDT</p>
+    </div>
+
+    <div class="content-body">
+
+      <!-- FECHA 1: REINSCRIPCIÓN -->
+      <div class="info-card">
+        <div class="info-icon">
+          <i class="fa-solid fa-calendar-check"></i>
+        </div>
+        <div class="info-content">
+          <h3>Reinscripción ante la UAGro</h3>
+          <p><strong>Fechas:</strong> 29 y 30 de enero 2026</p>
+          <p><strong>Lugar / Área:</strong> Servicios Escolares</p>
+        </div>
+      </div>
+
+      <!-- FECHA 2: ENTREGA DE PAPELETAS -->
+      <div class="info-card">
+        <div class="info-icon">
+          <i class="fa-solid fa-folder-open"></i>
+        </div>
+        <div class="info-content">
+          <h3>Entrega de papeleta y documentos de reinscripción</h3>
+          <p><strong>Periodo de entrega:</strong> Del 2 al 6 de febrero de 2026</p>
+          <p><strong>Lugar / Área:</strong> Control Escolar</p>
+        </div>
+      </div>
+
+      <!-- INICIO DE CLASES -->
+      <div class="info-card warning">
+        <div class="info-icon">
+          <i class="fa-solid fa-clock"></i>
+        </div>
+        <div class="info-content">
+          <h3>Inicio de clases</h3>
+          <p><strong>Estatus:</strong> Por definir</p>
+        </div>
+      </div>
+
+      <!-- SECCIÓN: OFERTA ACADÉMICA Y FORMATOS -->
+      <h2 class="section-title">
+        <i class="fa-solid fa-file-pdf"></i> Oferta Académica y Formatos por Semestre
+      </h2>
+
+      <div class="semestres-grid">
+        
+        <!-- BLOQUE: 2° SEMESTRE -->
+        <div class="semestre-box">
+          <h4><i class="fa-solid fa-graduation-cap"></i> 2° Semestre</h4>
+
+          <!-- PDF 1: Oferta Académica 2° Semestre -->
+          <button onclick="verDocumentoPdf('pdf/', 'Oferta Académica - 2° Semestre')" class="btn-pdf">
+            <i class="fa-solid fa-file-pdf"></i> Oferta Académica 2° Semestre
+          </button>
+
+          <!-- PDF 2: Formatos de Reinscripción 2° Semestre -->
+          <button onclick="verDocumentoPdf('pdf/formato de alta 2-semestre.pdf', 'Formatos - 2° Semestre')" class="btn-pdf">
+            <i class="fa-solid fa-file-pdf"></i> Formatos 2° Semestre
+          </button>
+
+        </div>
+
+        <!-- BLOQUE: 4° SEMESTRE -->
+        <div class="semestre-box">
+          <h4><i class="fa-solid fa-graduation-cap"></i> 4° Semestre</h4>
+
+          <!-- PDF 1: Oferta Académica 4° Semestre -->
+          <button onclick="verDocumentoPdf('pdf/', 'Oferta Académica - 4° Semestre')" class="btn-pdf">
+            <i class="fa-solid fa-file-pdf"></i> Oferta Académica 4° Semestre
+          </button>
+
+          <!-- PDF 2: Formatos de Reinscripción 4° Semestre -->
+          <button onclick="verDocumentoPdf('pdf/Formato 4-semestre.pdf', 'Formatos - 4° Semestre')" class="btn-pdf">
+            <i class="fa-solid fa-file-pdf"></i> Formatos 4° Semestre
+          </button>
+
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Visor Modal de respaldo cuando se abre fuera del asistente -->
+  <div id="modalReinscripcionPdf" class="modal-pdf-overlay" onclick="if(event.target === this) cerrarModalReinscripcion()">
+    <div class="modal-pdf-box">
+      <div class="modal-pdf-header">
+        <h3 id="tituloReinscripcionPdf">Documento de Reinscripción</h3>
+        <button class="btn-cerrar-modal" onclick="cerrarModalReinscripcion()" aria-label="Cerrar">&times;</button>
+      </div>
+      <iframe id="iframeReinscripcionPdf" class="modal-pdf-frame" src="" title="Visor PDF"></iframe>
+    </div>
+  </div>
+
+  <!-- JAVASCRIPT DE LA PÁGINA DE REINSCRIPCIÓN -->
+  <script>
+    function verDocumentoPdf(pdfUrl, titulo) {
+      // Validar si el archivo PDF aún no ha sido cargado en la ruta
+      if (!pdfUrl || pdfUrl === 'pdf/' || pdfUrl.endsWith('/')) {
+        alert('El documento "' + titulo + '" aún no está disponible en formato PDF.');
+        return;
+      }
+
+      // Si se abre dentro del modal del asistente principal, utiliza su visor global
+      if (window.parent && window.parent !== window && typeof window.parent.openPdfModal === 'function') {
+        window.parent.openPdfModal(pdfUrl, titulo);
+        return;
+      }
+
+      // Ajustar ruta relativa si el HTML está dentro de la subcarpeta /independiente/
+      const enSubcarpeta = window.location.pathname.includes('/independiente/');
+      const rutaFinal = (enSubcarpeta && !pdfUrl.startsWith('../') && !pdfUrl.startsWith('http'))
+        ? '../' + pdfUrl
+        : pdfUrl;
+
+      const modal = document.getElementById('modalReinscripcionPdf');
+      const iframe = document.getElementById('iframeReinscripcionPdf');
+      const tituloEl = document.getElementById('tituloReinscripcionPdf');
+
+      if (modal && iframe && tituloEl) {
+        tituloEl.textContent = titulo;
+        iframe.src = rutaFinal;
+        modal.style.display = 'flex';
+      } else {
+        window.open(rutaFinal, '_blank');
+      }
+    }
+
+    function cerrarModalReinscripcion() {
+      const modal = document.getElementById('modalReinscripcionPdf');
+      const iframe = document.getElementById('iframeReinscripcionPdf');
+      if (modal) modal.style.display = 'none';
+      if (iframe) iframe.src = '';
+    }
+
+    // Registro del Service Worker para funcionamiento offline
+    window.addEventListener('load', () => {
+      if ('serviceWorker' in navigator) {
+        navigator.serviceWorker.register('../sw.js')
+          .catch(error => console.error('Error al registrar Service Worker:', error));
+      }
+    });
+  </script>
+
+
+
+
+</body>
+</html>

@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Procedimientos de Preinscripción y Matriculación - MIIDT</title>
+  
+  <!-- FontAwesome CDN para Iconos -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    :root {
+      --uagro-blue: #0c3c78;
+      --uagro-hover: #1e40af;
+      --bg-light: #f8fafc;
+      --text-main: #1e293b;
+      --border-color: #e2e8f0;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: var(--bg-light);
+      color: var(--text-main);
+      padding: 20px;
+      margin: 0;
+      line-height: 1.6;
+    }
+
+    .container-procedimiento {
+      max-width: 850px;
+      margin: 0 auto;
+      background: #ffffff;
+      border-radius: 16px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+      border: 1px solid var(--border-color);
+      overflow: hidden;
+    }
+
+    /* Encabezado */
+    .header-title {
+      background-color: var(--uagro-blue);
+      color: #ffffff;
+      padding: 24px 20px;
+      text-align: center;
+    }
+
+    .header-title h1 {
+      margin: 0;
+      font-size: 1.3rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+    }
+
+    .header-title p {
+      margin: 6px 0 0 0;
+      font-size: 0.85rem;
+      opacity: 0.9;
+    }
+
+    .content-body {
+      padding: 24px;
+    }
+
+    /* Secciones de Pasos */
+    .step-card {
+      background-color: #ffffff;
+      border: 1px solid #edf2f7;
+      border-left: 4px solid var(--uagro-blue);
+      border-radius: 10px;
+      padding: 16px 20px;
+      margin-bottom: 18px;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .step-card:hover {
+      box-shadow: 0 4px 12px rgba(12, 60, 120, 0.08);
+    }
+
+    .step-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 8px;
+    }
+
+    .step-number {
+      background-color: #eff6ff;
+      color: var(--uagro-blue);
+      font-weight: 700;
+      font-size: 0.85rem;
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .step-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--uagro-blue);
+      margin: 0;
+    }
+
+    .step-desc {
+      font-size: 0.9rem;
+      color: #475569;
+      margin: 0;
+      text-align: justify;
+    }
+
+    /* Enlace destacado */
+    .link-portal {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      color: var(--uagro-blue);
+      font-weight: 600;
+      text-decoration: none;
+      word-break: break-all;
+    }
+
+    .link-portal:hover {
+      text-decoration: underline;
+    }
+
+    /* Criterios de Selección */
+    .criterios-list {
+      list-style: none;
+      padding: 0;
+      margin: 10px 0 0 0;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 10px;
+    }
+
+    .criterios-list li {
+      background: #f1f5f9;
+      padding: 10px 14px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #334155;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .criterios-list li i {
+      color: var(--uagro-blue);
+    }
+
+    /* Sección de Contacto */
+    .contacto-box {
+      background-color: #f0f4f8;
+      border-radius: 12px;
+      padding: 20px;
+      margin-top: 25px;
+      border: 1px solid #cbd5e1;
+    }
+
+    .contacto-title {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--uagro-blue);
+      margin: 0 0 12px 0;
+      text-transform: uppercase;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .contacto-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 12px;
+      font-size: 0.85rem;
+    }
+
+    .contacto-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      color: #334155;
+    }
+
+    .contacto-item i {
+      color: var(--uagro-blue);
+      margin-top: 3px;
+    }
+
+    .contacto-item a {
+      color: var(--uagro-blue);
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .contacto-item a:hover {
+      text-decoration: underline;
+    }
+
+    @media (max-width: 640px) {
+      body {
+        padding: 10px;
+      }
+      .content-body {
+        padding: 16px;
+      }
+      .header-title h1 {
+        font-size: 1.1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container-procedimiento">
+    
+    <!-- ENCABEZADO -->
+    <div class="header-title">
+      <h1>Procedimientos de Preinscripción y Matriculación</h1>
+      <p>Maestría en Ingeniería para la Innovación y Desarrollo Tecnológico (MIIDT) - UAGro</p>
+    </div>
+
+    <div class="content-body">
+
+      <!-- PASO 1 -->
+      <div class="step-card">
+        <div class="step-header">
+          <span class="step-number">1</span>
+          <h2 class="step-title">Convocatoria de Ingreso</h2>
+        </div>
+        <p class="step-desc">
+          La convocatoria se emite anualmente en el mes de <strong>marzo</strong> invitando a los estudiantes a participar en el concurso de ingreso que inicia en el mes de <strong>julio</strong> de cada año. Los ingresos serán en <strong>agosto o septiembre</strong> de cada año escolar y en casos necesarios en <strong>enero o febrero</strong>. La convocatoria se hará pública en medios de comunicación masivos, en páginas electrónicas y al interior de la UAGro. También se envía a las Instituciones donde se considere que existen aspirantes potenciales a participar en el proceso de admisión.
+        </p>
+      </div>
+
+      <!-- PASO 2 -->
+      <div class="step-card">
+        <div class="step-header">
+          <span class="step-number">2</span>
+          <h2 class="step-title">Procedimiento de Registro de la Solicitud</h2>
+        </div>
+        <p class="step-desc">
+          De conformidad con el periodo de entrega de documentación, el aspirante deberá recoger la documentación necesaria y entregar la solicitud de admisión a la Coordinación de la Maestría en Ingeniería para la Innovación y Desarrollo Tecnológico. El registro de solicitantes se hace a través de la plataforma web oficial:
+          <br><br>
+          <a href="http://dae.uagro.mx/regweb/" target="_blank" class="link-portal">
+            <i class="fa-solid fa-globe"></i> http://dae.uagro.mx/regweb/
+          </a>
+        </p>
+      </div>
+
+      <!-- PASO 3 -->
+      <div class="step-card">
+        <div class="step-header">
+          <span class="step-number">3</span>
+          <h2 class="step-title">Proceso de Selección de Aspirantes</h2>
+        </div>
+        <p class="step-desc">
+          Al término del periodo de recepción de solicitudes, la Comisión de Admisión del Posgrado evaluará a cada candidato con base en los criterios de selección establecidos en la convocatoria.
+        </p>
+      </div>
+
+      <!-- PASO 4 -->
+      <div class="step-card">
+        <div class="step-header">
+          <span class="step-number">4</span>
+          <h2 class="step-title">Comunicación de los Resultados</h2>
+        </div>
+        <p class="step-desc">
+          Los resultados de la selección de aspirantes serán dados a conocer en la fecha establecida por la Comisión de Admisión del Posgrado, en la <strong>primera quincena del mes de agosto</strong>, comunicando por escrito a cada aspirante el resultado y fundamentará, en caso de rechazo, los motivos de dicha decisión. 
+          <br><br>
+          El aspirante deberá inscribirse en la <strong>Dirección de Administración Escolar y Certificación de Competencias de la UAGro</strong> para adquirir la calidad de estudiante. Esta acción es responsabilidad exclusiva del interesado y la deberá realizar durante todos y cada uno de los semestres que duren sus estudios hasta la obtención del grado correspondiente.
+        </p>
+      </div>
+
+      <!-- PASO 5 -->
+      <div class="step-card">
+        <div class="step-header">
+          <span class="step-number">5</span>
+          <h2 class="step-title">Criterios de Selección de los Aspirantes</h2>
+        </div>
+        <ul class="criterios-list">
+          <li><i class="fa-solid fa-check-circle"></i> Examen CENEVAL (EXANI-III).</li>
+          <li><i class="fa-solid fa-check-circle"></i> Constancia TOEFL 450 puntos o equivalente.</li>
+          <li><i class="fa-solid fa-check-circle"></i> Examen de conocimientos de la LGAC a su elección.</li>
+          <li><i class="fa-solid fa-check-circle"></i> Entrevista planificada por el Comité de Admisión.</li>
+          <li><i class="fa-solid fa-check-circle"></i> Exposición del tema de investigación.</li>
+          <li><i class="fa-solid fa-check-circle"></i> Curso propedéutico.</li>
+        </ul>
+      </div>
+
+      <!-- CONTACTO Y DIRECCIÓN -->
+      <div class="contacto-box">
+        <h3 class="contacto-title"><i class="fa-solid fa-circle-info"></i> Información de Contacto y Dirección</h3>
+        <div class="contacto-grid">
+          <div class="contacto-item">
+            <i class="fa-solid fa-location-dot"></i>
+            <div>
+              <strong>Dirección:</strong><br>
+              Av. Lázaro Cárdenas s/n, Col. La Haciendita, C.P. 39087, Chilpancingo, Gro.
+            </div>
+          </div>
+          <div class="contacto-item">
+            <i class="fa-solid fa-envelope"></i>
+            <div>
+              <strong>Correo Electrónico:</strong><br>
+              <a href="mailto:miidt@uagro.mx">miidt@uagro.mx</a>
+            </div>
+          </div>
+          <div class="contacto-item">
+            <i class="fa-solid fa-phone"></i>
+            <div>
+              <strong>Teléfono:</strong><br>
+              +52 (747) 4719310 ext. 4153
+            </div>
+          </div>
+          <div class="contacto-item">
+            <i class="fa-solid fa-globe"></i>
+            <div>
+              <strong>Sitio Web Oficial:</strong><br>
+              <a href="http://posgradoingenieria.uagro.mx/" target="_blank">posgradoingenieria.uagro.mx</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <script>
+   // --- 5. REGISTRO DEL SERVICE WORKER ---
+   window.addEventListener('load', () => {
+    if ('serviceWorker' in navigator) {
+        navigator.serviceWorker.register('./sw.js')
+            .then(registro => {
+                console.log('Service Worker listo en segundo plano:', registro.scope);
+            })
+            .catch(error => {
+                console.error('Error al registrar Service Worker:', error);
+            });
+    }
+  });
+
+  </script>
+
+ 
+
+</body>
+</html>

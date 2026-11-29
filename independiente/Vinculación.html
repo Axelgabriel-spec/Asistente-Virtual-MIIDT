@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Proyectos de Vinculación - MIIDT</title>
+ 
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #f8fafc;
+      color: #1e293b;
+      padding: 20px;
+      margin: 0;
+    }
+
+    .container-proyectos {
+      max-width: 800px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 30px;
+    }
+
+    /* Buscador rápido */
+    .buscador-vinculacion {
+      width: 100%;
+      padding: 12px 16px;
+      border: 1px solid #cbd5e1;
+      border-radius: 10px;
+      font-size: 0.95rem;
+      box-sizing: border-box;
+      outline: none;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .buscador-vinculacion:focus {
+      border-color: #0c3c78;
+      box-shadow: 0 0 0 3px rgba(12, 60, 120, 0.12);
+    }
+
+    /* Estructura de cada tabla clave-valor */
+    table.tabla-vertical {
+      width: 100%;
+      border-collapse: collapse;
+      background-color: #ffffff;
+      border: 1px solid #dbebe6;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+      font-size: 0.95rem;
+    }
+
+    table.tabla-vertical th {
+      background-color: #0c3c78; /* Azul marino institucional */
+      color: #ffffff;
+      font-weight: 700;
+      text-transform: uppercase;
+      text-align: left;
+      padding: 14px 18px;
+      width: 35%;
+      vertical-align: middle;
+      border-bottom: 1px solid #ffffff;
+      letter-spacing: 0.5px;
+      font-size: 0.85rem;
+    }
+
+    table.tabla-vertical td {
+      padding: 14px 18px;
+      vertical-align: middle;
+      color: #1e293b;
+      line-height: 1.5;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    /* Filas alternadas en blanco y azul tenue */
+    table.tabla-vertical tr:nth-child(even) td {
+      background-color: #f0f5ff;
+    }
+
+    table.tabla-vertical tr:nth-child(odd) td {
+      background-color: #ffffff;
+    }
+
+    /* Quitar borde inferior a la última fila */
+    table.tabla-vertical tr:last-child th,
+    table.tabla-vertical tr:last-child td {
+      border-bottom: none;
+    }
+
+    .integrantes-list {
+      margin: 0;
+      padding-left: 20px;
+    }
+
+    .integrantes-list li {
+      margin-bottom: 4px;
+    }
+
+    .sin-resultados {
+      text-align: center;
+      color: #64748b;
+      font-weight: 600;
+      padding: 20px;
+      display: none;
+    }
+
+    @media (max-width: 600px) {
+      body {
+        padding: 12px;
+      }
+      table.tabla-vertical th,
+      table.tabla-vertical td {
+        padding: 10px 12px;
+        font-size: 0.85rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container-proyectos">
+
+
+    <!-- PROYECTO 1 -->
+    <table class="tabla-vertical">
+      <tr>
+        <th>NOMBRE DE PROYECTO:</th>
+        <td>Proyecto estratégico para el fortalecimiento de la Maestría en Ingeniería para la Innovación y Desarrollo Tecnológico (MIIDT) de la UAGro, FOMIX</td>
+      </tr>
+      <tr>
+        <th>FECHA DE INICIO:</th>
+        <td>06/07/2015</td>
+      </tr>
+      <tr>
+        <th>FECHA DE TERMINACIÓN:</th>
+        <td>06/02/2018</td>
+      </tr>
+      <tr>
+        <th>ESTADO:</th>
+        <td>Concluido</td>
+      </tr>
+      <tr>
+        <th>INSTITUCIONES PARTICIPANTES:</th>
+        <td>Maestría en Ingeniería para la Innovación y Desarrollo Tecnológico</td>
+      </tr>
+      <tr>
+        <th>FINANCIAMIENTO:</th>
+        <td>Fondo Mixto Conacyt</td>
+      </tr>
+      <tr>
+        <th>MIEMBROS PARTICIPANTES:</th>
+        <td>
+          <ul class="integrantes-list">
+            <li>Dr. Roberto Arroyo Matus</li>
+            <li>Dra. Alma Villaseñor Franco</li>
+            <li>Dra. Rocío N. Ramos Bernal</li>
+            <li>Dr. René Edmundo Cuevas</li>
+            <li>Dr. Sulpicio Sánchez Tizapa</li>
+            <li>Dr. Gustavo Alonso Silverio</li>
+            <li>Dr. Antonio Alarcón Paredes</li>
+            <li>Dr. Esteban Rogelio Guinto Herrera</li>
+          </ul>
+        </td>
+      </tr>
+    </table>
+
+    <!-- PROYECTO 2 -->
+    <table class="tabla-vertical">
+      <tr>
+        <th>NOMBRE DE PROYECTO:</th>
+        <td>Modificación del método simplificado para el análisis de estructuras de mampostería confinada de baja altura.</td>
+      </tr>
+      <tr>
+        <th>FECHA DE INICIO:</th>
+        <td>Octubre/2020</td>
+      </tr>
+      <tr>
+        <th>FECHA DE TERMINACIÓN:</th>
+        <td>Febrero/2022</td>
+      </tr>
+      <tr>
+        <th>ESTADO:</th>
+        <td>Concluido</td>
+      </tr>
+      <tr>
+        <th>INSTITUCIONES PARTICIPANTES:</th>
+        <td>Maestría en Ingeniería para la Innovación y Desarrollo Tecnológico</td>
+      </tr>
+      <tr>
+        <th>FINANCIAMIENTO:</th>
+        <td>Becas nacionales Conacyt</td>
+      </tr>
+      <tr>
+        <th>MIEMBROS PARTICIPANTES:</th>
+        <td>
+          <ul class="integrantes-list">
+            <li>Sulpicio Sánchez Tizapa</li>
+            <li>José Adolfo Florentino</li>
+            <li>Gerardo Altamirano de la Cruz</li>
+            <li>Roberto Arroyo Matus</li>
+          </ul>
+        </td>
+      </tr>
+    </table>
+
+    <!-- PROYECTO 3 -->
+    <table class="tabla-vertical">
+      <tr>
+        <th>NOMBRE DE PROYECTO:</th>
+        <td>Monitoreo GPS-GNSS de la zona Norponiente en la ciudad de Chilpancingo, Guerrero; por procesos de remoción en masa</td>
+      </tr>
+      <tr>
+        <th>FECHA DE INICIO:</th>
+        <td>Agosto/2022</td>
+      </tr>
+      <tr>
+        <th>FECHA DE TERMINACIÓN:</th>
+        <td>Octubre/2024</td>
+      </tr>
+      <tr>
+        <th>ESTADO:</th>
+        <td>En proceso</td>
+      </tr>
+      <tr>
+        <th>INSTITUCIONES PARTICIPANTES:</th>
+        <td>Maestría en Ingeniería para la Innovación y Desarrollo Tecnológico (UAGro), Secretaría de Gestión Integral de Riesgos y Protección Civil</td>
+      </tr>
+      <tr>
+        <th>FINANCIAMIENTO:</th>
+        <td>Becas nacionales Conacyt</td>
+      </tr>
+      <tr>
+        <th>MIEMBROS PARTICIPANTES:</th>
+        <td>
+          <ul class="integrantes-list">
+            <li>Sulpicio Sánchez Tizapa</li>
+            <li>Roberto Arroyo Matus</li>
+            <li>René Vázquez Jiménez</li>
+            <li>Jorge Azabay Bravo</li>
+          </ul>
+        </td>
+      </tr>
+    </table>
+
+    <!-- PROYECTO 4 -->
+    <table class="tabla-vertical">
+      <tr>
+        <th>NOMBRE DE PROYECTO:</th>
+        <td>Ensaye experimental y análisis numérico en muros de bloques huecos de poliestireno y concreto reforzado tipo Screen-grid</td>
+      </tr>
+      <tr>
+        <th>FECHA DE INICIO:</th>
+        <td>Agosto/2022</td>
+      </tr>
+      <tr>
+        <th>FECHA DE TERMINACIÓN:</th>
+        <td>Octubre/2024</td>
+      </tr>
+      <tr>
+        <th>ESTADO:</th>
+        <td>En proceso</td>
+      </tr>
+      <tr>
+        <th>INSTITUCIONES PARTICIPANTES:</th>
+        <td>Maestría en Ingeniería para la Innovación y Desarrollo Tecnológico (UAGro), Instituto Guerrerense de Infraestructura Educativa</td>
+      </tr>
+      <tr>
+        <th>FINANCIAMIENTO:</th>
+        <td>Becas nacionales Conacyt</td>
+      </tr>
+      <tr>
+        <th>MIEMBROS PARTICIPANTES:</th>
+        <td>
+          <ul class="integrantes-list">
+            <li>Sulpicio Sánchez Tizapa</li>
+            <li>Gerardo Altamirano de la Cruz</li>
+            <li>Hidai Calleja García</li>
+          </ul>
+        </td>
+      </tr>
+    </table>
+
+  </div>
+
+  <!-- JAVASCRIPT DE LA PÁGINA DE VINCULACIÓN -->
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      const inputFiltro = document.getElementById('filtroProyectos');
+      const tablasProyectos = document.querySelectorAll('table.tabla-vertical');
+      const mensajeSinResultados = document.getElementById('mensajeSinResultados');
+
+      if (inputFiltro) {
+        inputFiltro.addEventListener('input', function() {
+          const texto = this.value.toLowerCase().trim();
+          let visibles = 0;
+
+          tablasProyectos.forEach(tabla => {
+            const contenido = tabla.textContent.toLowerCase();
+            if (contenido.includes(texto)) {
+              tabla.style.display = 'table';
+              visibles++;
+            } else {
+              tabla.style.display = 'none';
+            }
+          });
+
+          if (mensajeSinResultados) {
+            mensajeSinResultados.style.display = visibles === 0 ? 'block' : 'none';
+          }
+        });
+      }
+    });
+
+    // Registro del Service Worker para funcionamiento offline
+    window.addEventListener('load', () => {
+      if ('serviceWorker' in navigator) {
+        navigator.serviceWorker.register('../sw.js')
+          .catch(error => console.error('Error al registrar Service Worker:', error));
+      }
+    });
+  </script>
+
+ 
+
+</body>
+</html>
