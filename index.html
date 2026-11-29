@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Chatbot Institucional - MIIDT UAGro</title>
+  <link rel="icon" type="image/png" href="miidt/miidt.png">
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- FontAwesome Icons CDN -->
+  <link rel="stylesheet" href="index.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <!-- Vincular Manifiesto PWA -->
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#0c3c78">
+
+  <!-- Soporte para instalación en iOS (iPhone / iPad) -->
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Chatbot MIIDT">
+  <link rel="apple-touch-icon" href="miidt/miidt.png">
+</head>
+<body class="bg-slate-100 font-sans min-h-screen flex items-center justify-center p-2 sm:p-4">
+
+  <!-- CONTENEDOR PRINCIPAL DEL CHATBOT -->
+  <div class="w-full max-w-lg bg-white rounded-2xl shadow-2xl overflow-hidden flex flex-col h-[90vh] max-h-[750px] border border-slate-200 relative">
+
+    <!-- ENCABEZADO DEL CHATBOT -->
+    <div class="bg-uagro-blue text-white p-4 flex items-center justify-between shadow-md z-10">
+      <div class="flex items-center gap-3">
+        <div class="relative cursor-pointer" onclick="verPerfilAlumno()" title="Ver Perfil">
+          <img id="headerUserAvatar" src="miidt/miidt.png" alt="Avatar MIIDT" class="w-10 h-10 rounded-full object-cover border-2 border-white/80 shadow-sm" onerror="this.src='https://via.placeholder.com/40?text=MIIDT'">
+          <span id="userStatusDot" class="absolute bottom-0 right-0 w-3 h-3 bg-emerald-400 border-2 border-white rounded-full"></span>
+        </div>
+        <div>
+          <h2 class="font-bold text-base tracking-wide leading-tight">Asistente Virtual MIIDT</h2>
+          <p id="userInfoSubtitle" class="text-xs text-blue-100/80">Universidad Autónoma de Guerrero</p>
+        </div>
+      </div>
+      <div class="flex items-center gap-1">
+        <button id="btnVerPerfilHeader" onclick="verPerfilAlumno()" title="Ver Perfil" class="hidden text-white/80 hover:text-white p-2 rounded-lg hover:bg-white/10 transition-colors">
+          <i class="fa-solid fa-user-gear text-lg"></i>
+        </button>
+        <button onclick="reiniciarChat()" title="Cerrar Sesión / Salir" class="text-white/80 hover:text-white p-2 rounded-lg hover:bg-white/10 transition-colors">
+          <i class="fa-solid fa-power-off text-lg"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- PANTALLA 1: ACCESO Y REGISTRO (INICIAL) -->
+    <div id="authScreen" class="flex-1 overflow-y-auto p-6 bg-slate-50 flex flex-col justify-center items-center text-center z-20">
+      <div class="w-16 h-16 bg-blue-50 text-uagro-blue rounded-full flex items-center justify-center mb-4 text-2xl shadow-inner border border-blue-100">
+        <i class="fa-solid fa-graduation-cap"></i>
+      </div>
+      <h3 class="font-bold text-slate-800 text-lg mb-1">¡Bienvenido al Portal MIIDT!</h3>
+      <p class="text-xs text-slate-500 mb-6 max-w-xs leading-relaxed">Selecciona cómo deseas ingresar para interactuar con el asistente académico e institucional.</p>
+
+      <!-- Botones de Acción Inicial -->
+      <div id="authMenu" class="w-full space-y-3 max-w-xs">
+        <button onclick="mostrarFormulario('login')" class="w-full py-2.5 px-4 bg-uagro-blue hover:bg-blue-900 text-white font-semibold text-xs rounded-xl shadow-md transition-all flex items-center justify-center gap-2">
+          <i class="fa-solid fa-id-card"></i> Ingresar con Matrícula
+        </button>
+        <button onclick="mostrarFormulario('register')" class="w-full py-2.5 px-4 bg-white hover:bg-slate-50 text-uagro-blue border border-uagro-blue font-semibold text-xs rounded-xl shadow-sm transition-all flex items-center justify-center gap-2">
+          <i class="fa-solid fa-user-plus"></i> Registro de Alumno
+        </button>
+        <div class="relative my-3 flex items-center justify-center">
+          <div class="border-t border-slate-200 w-full"></div>
+          <span class="bg-slate-50 px-2 text-[10px] text-slate-400 uppercase font-bold absolute">o</span>
+        </div>
+        <button onclick="entrarComoInvitado()" class="w-full py-2.5 px-4 bg-slate-200 hover:bg-slate-300 text-slate-700 font-semibold text-xs rounded-xl transition-all flex items-center justify-center gap-2">
+          <i class="fa-solid fa-user-slash"></i> Entrar sin registro (Invitado)
+        </button>
+
+        <!-- BOTÓN DE INSTALACIÓN DE LA APP (VISIBLE) -->
+        <button id="btnInstalarApp" onclick="instalarAppMIIDT()" class="w-full mt-3 py-2.5 px-4 bg-amber-500 hover:bg-amber-600 text-slate-900 font-bold text-xs rounded-xl shadow-md flex items-center justify-center gap-2 transition-all">
+          <i class="fa-solid fa-download"></i> Instalar App en mi Celular
+        </button>
+      </div>
+
+      <!-- Formulario Dinámico (Login por Matrícula / Registro Alumno) -->
+      <div id="authFormContainer" class="w-full max-w-xs hidden mt-2 text-left">
+        <h4 id="formTitle" class="font-bold text-slate-700 text-sm mb-3 text-center"></h4>
+        <form id="authForm" onsubmit="procesarAuth(event)" class="space-y-3">
+
+          <!-- Campo Matrícula (Requerido en ambos) -->
+          <div>
+            <label class="block text-[11px] font-semibold text-slate-600 mb-1">Matrícula de Alumno</label>
+            <input type="text" id="inputMatricula" required placeholder="Ej. 18274930" class="w-full px-3 py-2 bg-white border border-slate-200 rounded-xl text-xs focus:outline-none focus:border-uagro-blue">
+          </div>
+
+          <!-- Campos exclusivos para Registro -->
+          <div id="campoNombre" class="hidden">
+            <label class="block text-[11px] font-semibold text-slate-600 mb-1">Nombre Completo</label>
+            <input type="text" id="inputNombre" placeholder="Ej. Juan Pérez González" class="w-full px-3 py-2 bg-white border border-slate-200 rounded-xl text-xs focus:outline-none focus:border-uagro-blue">
+          </div>
+
+          <!-- NUEVO CAMPO: CARRERA DE ORIGEN -->
+          <div id="campoCarrera" class="hidden">
+            <label class="block text-[11px] font-semibold text-slate-600 mb-1">Carrera / Licenciatura</label>
+            <input type="text" id="inputCarrera" placeholder="Ej. Ingeniería Computacional / Civil" class="w-full px-3 py-2 bg-white border border-slate-200 rounded-xl text-xs focus:outline-none focus:border-uagro-blue">
+          </div>
+
+          <div id="campoCorreo" class="hidden">
+            <label class="block text-[11px] font-semibold text-slate-600 mb-1">Correo Electrónico</label>
+            <input type="email" id="inputCorreo" placeholder="alumno@uagro.mx" class="w-full px-3 py-2 bg-white border border-slate-200 rounded-xl text-xs focus:outline-none focus:border-uagro-blue">
+          </div>
+
+          <!-- Campo Foto de Perfil (Solo Registro) -->
+          <div id="campoFoto" class="hidden">
+            <label class="block text-[11px] font-semibold text-slate-600 mb-1">Foto de Perfil</label>
+            <input type="file" id="inputFotoFile" accept="image/*" onchange="previewFotoArchivo(event)" class="w-full text-xs text-slate-500 file:mr-2 file:py-1 file:px-3 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-blue-50 file:text-uagro-blue hover:file:bg-blue-100 mb-1">
+            <input type="url" id="inputFotoUrl" placeholder="o pega el enlace URL de la imagen" class="w-full px-3 py-1.5 bg-white border border-slate-200 rounded-xl text-[11px] focus:outline-none focus:border-uagro-blue">
+          </div>
+
+          <div id="campoPass" class="hidden">
+            <label class="block text-[11px] font-semibold text-slate-600 mb-1">Contraseña</label>
+            <input type="password" id="inputPass" placeholder="••••••••" class="w-full px-3 py-2 bg-white border border-slate-200 rounded-xl text-xs focus:outline-none focus:border-uagro-blue">
+          </div>
+
+          <button type="submit" id="btnSubmitAuth" class="w-full py-2.5 bg-uagro-blue text-white font-semibold text-xs rounded-xl shadow-md hover:bg-blue-900 transition-all">
+            Ingresar
+          </button>
+          <button type="button" onclick="cancelarFormulario()" class="w-full py-1.5 text-slate-500 font-medium text-[11px] text-center block">
+            ← Volver a las opciones
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <!-- PANTALLA 2: ÁREA DE CHATBOT (OCULTA INICIALMENTE) -->
+    <div id="chatMessages" class="flex-1 overflow-y-auto p-4 space-y-4 bg-slate-50/50 hidden">
+      <!-- Los mensajes y opciones del menú se inyectan dinámicamente aquí -->
+    </div>
+
+    <!-- PIE DEL CHATBOT (ENTRADA DE TEXTO - OCULTA INICIALMENTE) -->
+    <div id="chatInputArea" class="p-3 bg-white border-t border-slate-200 flex items-center gap-2 hidden">
+      <input type="text" id="userInput" placeholder="Escribe un mensaje..." onkeypress="handleKeyPress(event)" class="flex-1 px-4 py-2.5 bg-slate-100 text-slate-800 text-sm rounded-xl focus:outline-none focus:ring-2 focus:ring-[#0c3c78] transition-all">
+      <button onclick="enviarMensajeUsuario()" class="bg-uagro-blue text-white p-2.5 rounded-xl hover:bg-blue-900 transition-colors shadow-md flex items-center justify-center">
+        <i class="fa-solid fa-paper-plane text-sm"></i>
+      </button>
+    </div>
+
+  </div>
+
+  <!-- MODAL VER PERFIL DEL ALUMNO -->
+  <div id="profileModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm hidden z-50 flex items-center justify-center p-4 animate-fade-in">
+    <div class="bg-white rounded-2xl shadow-2xl w-full max-w-sm overflow-hidden border border-slate-200">
+      <div class="bg-uagro-blue p-6 text-center text-white relative">
+        <button onclick="cerrarPerfilModal()" class="absolute top-3 right-3 text-white/80 hover:text-white">
+          <i class="fa-solid fa-xmark text-lg"></i>
+        </button>
+        <img id="modalProfileImg" src="miidt/miidt.png" alt="Foto de Perfil" class="w-20 h-20 rounded-full object-cover border-4 border-white mx-auto shadow-md" onerror="this.src='https://via.placeholder.com/80?text=Alumno'">
+        <h3 id="modalProfileName" class="font-bold text-base mt-2">Nombre Alumno</h3>
+        <p id="modalProfileMatricula" class="text-xs text-blue-200">Matrícula: -------</p>
+      </div>
+      <div class="p-5 space-y-3 text-xs text-slate-600">
+        <div class="flex items-center gap-2 pb-2 border-b border-slate-100">
+          <i class="fa-solid fa-briefcase text-uagro-blue text-sm w-5"></i>
+          <div>
+            <span class="block text-[10px] text-slate-400 font-semibold uppercase">Carrera</span>
+            <span id="modalProfileCarrera" class="font-medium text-slate-800">--</span>
+          </div>
+        </div>
+        <div class="flex items-center gap-2 pb-2 border-b border-slate-100">
+          <i class="fa-solid fa-envelope text-uagro-blue text-sm w-5"></i>
+          <div>
+            <span class="block text-[10px] text-slate-400 font-semibold uppercase">Correo</span>
+            <span id="modalProfileEmail" class="font-medium text-slate-800">--</span>
+          </div>
+        </div>
+        <div class="flex items-center gap-2 pb-2 border-b border-slate-100">
+          <i class="fa-solid fa-graduation-cap text-uagro-blue text-sm w-5"></i>
+          <div>
+            <span class="block text-[10px] text-slate-400 font-semibold uppercase">Programa</span>
+            <span class="font-medium text-slate-800">Maestría en Ingeniería (MIIDT)</span>
+          </div>
+        </div>
+        <div class="flex items-center gap-2">
+          <i class="fa-solid fa-id-badge text-uagro-blue text-sm w-5"></i>
+          <div>
+            <span class="block text-[10px] text-slate-400 font-semibold uppercase">Estatus</span>
+            <span id="modalProfileStatus" class="inline-block px-2 py-0.5 bg-emerald-100 text-emerald-700 font-semibold text-[10px] rounded-md">Alumno Activo</span>
+          </div>
+        </div>
+        <button onclick="cerrarPerfilModal()" class="w-full mt-3 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-xs rounded-xl transition-all">
+          Cerrar
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script src="index.js"></script>
+
+</body>
+</html>
